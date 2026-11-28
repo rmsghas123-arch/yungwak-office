@@ -1,0 +1,30 @@
+{
+  "name": "윤곽수학 원장실",
+  "short_name": "윤곽수학",
+  "description": "윤곽수학 원장실 — 시간표·학생관리·개원준비·학습보고서",
+  "id": "/yungwak-office/",
+  "start_url": "/yungwak-office/",
+  "scope": "/yungwak-office/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#FAF6EE",
+  "theme_color": "#FAF6EE",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": ["productivity", "education"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

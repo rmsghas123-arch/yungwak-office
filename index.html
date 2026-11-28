@@ -11,6 +11,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="윤곽수학 원장실">
 <meta name="application-name" content="윤곽수학 원장실">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="shortcut icon" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
 <style>
   *,*::before,*::after{box-sizing:border-box}
   :root{
@@ -1402,6 +1406,18 @@
   renderAll();
   goTab(state.ui.tab||'map');
 })();
+</script>
+<script>
+/* PWA: 홈 화면에 추가했을 때 새 탭이 아닌 단독 앱 창(standalone)으로 열리게 하는 Service Worker 등록 */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function (reg) {
+      reg.update().catch(function () {});
+    }).catch(function (err) {
+      console.warn('[PWA] service worker 등록 실패:', err);
+    });
+  });
+}
 </script>
 </body>
 </html>

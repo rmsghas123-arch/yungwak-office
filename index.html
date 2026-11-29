@@ -632,6 +632,21 @@
       o.reports=Array.isArray(o.reports)?o.reports:[];
       o.todos=Array.isArray(o.todos)?o.todos:d.todos;
       o.ui=Object.assign({},d.ui,o.ui||{});
+      /* 저장된 화면에도 t6a 업체명을 한 번만 맞춰 넣는다 (사용자가 직접 고친 문구는 그대로 둔다) */
+      try{
+        if(o.mig!=='t6a-vendors-1'){
+          var oldT6a='인테리어 문의 완료: 철거(파란철거) · 전기 · 간판(간판팩토리)';
+          for(var mi=0;mi<o.todos.length;mi++){
+            var mt=o.todos[mi];
+            if(mt&&mt.id==='t6a'&&mt.title===oldT6a){
+              mt.title='인테리어 문의 완료: 철거(파란철거) · 전기(안양전기수리다원) · 간판(간판팩토리)';
+              mt.detail='철거 파란철거 · 전기 안양전기수리다원 · 간판 간판팩토리(오로지광고디자인) 문의 완료 (일정·시안 조율 대기)';
+            }
+          }
+          o.mig='t6a-vendors-1';
+          try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){}
+        }
+      }catch(e){}
       return o;
     }catch(e){ return defaults(); }
   }

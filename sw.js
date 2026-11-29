@@ -2,7 +2,7 @@
    · 설치/활성화 즉시 적용(skipWaiting / clients.claim)
    · 모든 요청은 네트워크 우선이라 대시보드 수정이 바로 반영됩니다.
    · 오프라인일 때만 마지막으로 받아둔 사본을 보여줍니다. */
-const CACHE = 'yungwak-office-runtime-v2';
+const CACHE = 'yungwak-office-runtime-v3';
 const START_URL = '/yungwak-office/';
 
 self.addEventListener('install', function () {

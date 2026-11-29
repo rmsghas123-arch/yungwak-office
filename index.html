@@ -66,6 +66,9 @@
   .tool.ghost{background:transparent;box-shadow:none}
   .tool.ghost:hover{background:#fff}
   .tool .ti{font-size:13px;line-height:1}
+  a.tool{text-decoration:none}
+  .tool.office-link{background:linear-gradient(178deg,#F2F9F4,#E7F3EB);border-color:#D3E6DA;color:#2F6B50}
+  .tool.office-link:hover{background:#EFF8F1;border-color:#BEDECB}
 
   /* ---------- tabs ---------- */
   .tabs{position:sticky;top:0;z-index:40;background:rgba(250,246,238,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line2)}
@@ -502,6 +505,7 @@
     </div>
     <div class="tools">
       <span class="saveflag" id="saveFlag"><i></i> 자동 저장 켜짐</span>
+      <a class="tool office-link" href="./office.html" title="합동 비서실 열기"><span class="ti">🏢</span><span class="btn-label">비서실</span></a>
       <button class="tool" data-action="backup" title="모든 내용을 JSON 파일로 내려받기"><span class="ti">⬇</span><span class="btn-label">데이터 백업</span></button>
       <button class="tool" data-action="import" title="백업한 JSON 파일 불러오기"><span class="ti">⬆</span><span class="btn-label">불러오기</span></button>
       <button class="tool ghost" data-action="reset" title="처음 상태로 되돌리기"><span class="ti">↺</span><span class="btn-label">초기화</span></button>

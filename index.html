@@ -791,6 +791,23 @@
   var EXP_CATS=['인테리어','교재·인쇄','집기·가전','홍보','행정·보험','통신','기타'];
 
   /* ---------------- 기본 데이터 ---------------- */
+  /* 2026-12-01 하루 할 일 6가지 — 고유 ID(t1201_n)로 한 번만 들어가고 기존 기록은 건드리지 않는다 */
+  function tasks1201(){
+    return [
+      {id:'t1201_1',title:'교습소 가서 보험 서류 도착 확인',cat:'행정',due:'2026-12-01',done:false,
+       note:'508호 · 학원배상책임보험 서류 왔는지 확인 · 받으면 사진 남기고 한도(1인 1.5억 · 1사고 5억 · 치료비 3천만 · 수용 8명) 확인'},
+      {id:'t1201_2',title:'KT에 전화만 먼저 설치 요청 (인터넷은 나중에)',cat:'행정',due:'2026-12-01',done:false,
+       note:'080-000-9999 / 1588-0010 · 전화만 먼저, 인터넷은 나중에 한다고 전달 · 031 뒷자리 0314·1414 가능 여부 확인'},
+      {id:'t1201_3',title:'파란철거 재연락',cat:'행정',due:'2026-12-01',done:false,
+       note:'010-5767-5550 · 문의 후 연락이 없어 다시 연락 · 철거 일정 확정'},
+      {id:'t1201_4',title:'안양전기수리다원에 공사 문의',cat:'행정',due:'2026-12-01',done:false,
+       note:'010-4380-1195 · 전기 공사 일정·비용 문의'},
+      {id:'t1201_5',title:'간판팩토리 견적 확인 후 디자인 예시 시안 보내기',cat:'행정',due:'2026-12-01',done:false,
+       note:'1899-2311 · 견적 확인 후 원하는 디자인 예시 시안 전달'},
+      {id:'t1201_6',title:'교육청에 교습소 가벽 전부 철거 가능한지 문의',cat:'행정',due:'2026-12-01',done:false,
+       note:'안양과천교육지원청 평생교육팀 평촌동 031-380-7054 · 가벽 철거 시 시설 변경신고 도면 반영 여부도 함께 확인'}
+    ];
+  }
   function defaultBooks(){
     return [
       {id:'bk_da_s',subject:'대수',title:'스케치',status:'완간',note:'145쪽 · 기본 개념서'},
@@ -874,7 +891,7 @@
         {id:'t10',title:"네이버 플레이스 '윤곽수학' 등록 및 블로그 첫 글 발행",detail:'플레이스 등록 후 블로그 첫 글 연결 · 학원법 사전홍보 문구 주의',done:false,due:'2026-12-15'},
         {id:'t11',title:'미니가전·책걸상·화이트보드 구매 및 세팅',detail:'공사 마감일 맞춰 배송 지정 · 책걸상 4세트 · 미니 냉장고/전자레인지',done:false,due:'2026-12-28'}
       ],
-      tasks:[], consults:[], tuition:[], expenses:[],
+      tasks:tasks1201(), consults:[], tuition:[], expenses:[],
       books:defaultBooks(), promos:defaultPromos(),
       ui:{tab:'work',day:null,grade:'all',student:null,todoFilter:'all',taskFilter:'all',stuSec:'tt',stage:'all',bookFilter:'all',openSec:'prep',month:null}
     };
@@ -930,6 +947,48 @@
             }
           }
           o.mig='t6a-vendors-1'; dirty=true;
+        }
+      }catch(e){}
+
+      /* 2026-12-01 할 일 6가지: 고유 ID로 중복을 막으며 한 번만 넣는다 (기존 할 일·체크 상태는 그대로) */
+      try{
+        if(o.mig1201!=='tasks-1201-1'){
+          var seed1201=tasks1201();
+          o.tasks=Array.isArray(o.tasks)?o.tasks:[];
+          var seen1201={};
+          for(var ti=0;ti<o.tasks.length;ti++){
+            var tk=o.tasks[ti]; if(!tk) continue;
+            if(tk.id) seen1201[tk.id]=1;
+            if(tk.due==='2026-12-01'&&tk.title) seen1201['#'+tk.title]=1;
+          }
+          for(var si=0;si<seed1201.length;si++){
+            var sd=seed1201[si];
+            if(seen1201[sd.id]||seen1201['#'+sd.title]) continue;
+            o.tasks.push(sd);
+          }
+          o.mig1201='tasks-1201-1'; dirty=true;
+        }
+      }catch(e){}
+
+      /* 개원 준비 체크리스트 중 오늘 할 일과 닿는 항목에 12/1 진행 메모를 한 번만 붙인다 (직접 고친 문구는 그대로 둔다) */
+      try{
+        if(o.mig1201b!=='prep-1201-1'){
+          var prep1201={
+            t4:{old:'대인·대물 한도 확인 후 증권 사본 제출 · 12/2 이내',
+                neu:'대인·대물 한도 확인 후 증권 사본 제출 · 12/2 이내 · 12/1 교습소에서 보험 서류 도착 확인'},
+            t5:{old:'추천: 031-0314 / 031-1414 계열 · 개통 후 게시표·플레이스에 반영',
+                neu:'추천: 031-0314 / 031-1414 계열 · 개통 후 게시표·플레이스에 반영 · 12/1 KT(080-000-9999 / 1588-0010)에 전화만 먼저 설치 요청, 인터넷은 후속'},
+            t6a:{old:'철거 파란철거 · 전기 안양전기수리다원 · 간판 간판팩토리(오로지광고디자인) 문의 완료 (일정·시안 조율 대기)',
+                 neu:'철거 파란철거 · 전기 안양전기수리다원 · 간판 간판팩토리(오로지광고디자인) 문의 완료 (일정·시안 조율 대기) · 12/1 파란철거·안양전기수리다원 재연락, 간판팩토리 견적 확인 후 디자인 시안 전달'},
+            t8:{old:'변경신고 후 게시표를 학부모가 보는 곳에 부착',
+                neu:'변경신고 후 게시표를 학부모가 보는 곳에 부착 · 12/1 교육청(031-380-7054)에 가벽 철거 가능 여부 확인'}
+          };
+          for(var pi=0;pi<o.todos.length;pi++){
+            var pt=o.todos[pi]; if(!pt) continue;
+            var pv=prep1201[pt.id];
+            if(pv&&pt.detail===pv.old) pt.detail=pv.neu;
+          }
+          o.mig1201b='prep-1201-1'; dirty=true;
         }
       }catch(e){}
       if(dirty){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }

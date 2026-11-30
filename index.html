@@ -654,7 +654,7 @@
     <div class="sechead">
       <div>
         <h2>교재 제작 현황</h2>
-        <p>「윤곽수학」 과목별 · 권별 진행 상황</p>
+        <p>「윤곽수학」 과목별 · 권별 진행 상황 · 고교 컬러링은 Vol.1·Vol.2 2권</p>
       </div>
       <button class="btn btn-primary" data-action="add-book">＋ 권 추가</button>
     </div>
@@ -808,20 +808,124 @@
        note:'안양과천교육지원청 평생교육팀 평촌동 031-380-7054 · 가벽 철거 시 시설 변경신고 도면 반영 여부도 함께 확인'}
     ];
   }
+  /* ---- 고교 「컬러링」은 Vol.1 · Vol.2 2권 (2026-12-01) ---- */
+  /* 과목 표시 순서: 공통수학1 → 공통수학2 → 대수 → 미적분1 → 확률과 통계 → 미적분2 → 기하 */
+  var COLOR_SUBJECTS=['공통수학1','공통수학2','대수','미적분Ⅰ','확률과 통계','미적분Ⅱ','기하'];
+  var SUBJECT_ALIAS={'공통수학1':'공통수학1','공수1':'공통수학1','공통수학2':'공통수학2','공수2':'공통수학2','대수':'대수',
+    '미적분':'미적분Ⅰ','미적분1':'미적분Ⅰ','미적분i':'미적분Ⅰ','미적분Ⅰ':'미적분Ⅰ',
+    '미적분2':'미적분Ⅱ','미적분ii':'미적분Ⅱ','미적분Ⅱ':'미적분Ⅱ',
+    '확통':'확률과 통계','확률과통계':'확률과 통계','확률과 통계':'확률과 통계','기하':'기하'};
+  var COLOR_KEYS={'공통수학1':'cm1','공통수학2':'cm2','대수':'da','미적분Ⅰ':'mi1','미적분Ⅱ':'mi2','확률과 통계':'ps','기하':'ge'};
+  function canonSubject(s){
+    var k=String(s==null?'':s).replace(/\s+/g,' ').trim();
+    return SUBJECT_ALIAS[k]||SUBJECT_ALIAS[k.toLowerCase()]||k;
+  }
+  /* 지정된 고교 과목 순서를 먼저, 목록에 없는 과목은 기존 순서대로 뒤에 */
+  function subjectRank(s){
+    var i=COLOR_SUBJECTS.indexOf(canonSubject(s));
+    return i<0?COLOR_SUBJECTS.length:i;
+  }
+  function sortSubjects(list){
+    return list.map(function(s,i){return {s:s,i:i}}).sort(function(a,b){
+      var ra=subjectRank(a.s), rb=subjectRank(b.s);
+      return ra!==rb?ra-rb:a.i-b.i;
+    }).map(function(o){return o.s});
+  }
+  /* 권 목록을 과목 순서대로 다시 줄 세운다 (과목 안의 권 순서는 그대로) */
+  function sortBooksBySubject(books){
+    var groups={}, order=[];
+    for(var i=0;i<books.length;i++){
+      var b=books[i]; if(!b) continue;
+      var k=canonSubject(b.subject);
+      if(!groups[k]){ groups[k]=[]; order.push(k); }
+      groups[k].push(b);
+    }
+    var out=[];
+    sortSubjects(order).forEach(function(k){ out=out.concat(groups[k]); });
+    return out;
+  }
+  /* 제목이 「컬러링」 계열이면 몇 권인지 (0 = 컬러링 아님) */
+  function colorVolume(title){
+    var t=String(title||'').replace(/\s+/g,'').toLowerCase();
+    if(t.indexOf('컬러링')<0) return 0;
+    if(t.indexOf('vol.2')>=0||t.indexOf('vol2')>=0||t.indexOf('2권')>=0||t.indexOf('Ⅱ')>=0||/2$/.test(t)) return 2;
+    return 1;
+  }
+  /* 빠진 컬러링 권을 같은 과목 묶음 끝(없으면 앞선 고교 과목 뒤)에 끼워 넣는다 */
+  function insertColorBook(books,sub,vol){
+    var id='bk_'+(COLOR_KEYS[sub]||'x')+'_c'+(vol===2?'2':'');
+    var taken=false;
+    for(var i=0;i<books.length;i++){ if(books[i]&&books[i].id===id) taken=true; }
+    var bk={id:taken?uid():id,subject:sub,title:vol===2?'컬러링 Vol.2':'컬러링 Vol.1',status:'기획',
+      note:vol===2?'2권 예정 · 미착수':'1권 예정 · 미착수'};
+    var at=-1;
+    for(var j=0;j<books.length;j++){ if(books[j]&&canonSubject(books[j].subject)===sub) at=j; }
+    if(at<0){
+      var prev=COLOR_SUBJECTS.slice(0,COLOR_SUBJECTS.indexOf(sub));
+      for(var m=0;m<books.length;m++){
+        if(prev.indexOf(canonSubject(books[m]&&books[m].subject))>=0) at=m;
+      }
+      if(at<0) at=books.length-1;
+    }
+    books.splice(at+1,0,bk);
+    return bk;
+  }
+  /* 기존 컬러링 1권 기록(상태·메모)은 Vol.1에 그대로 남기고 Vol.2를 채운다 — 한 번만 실행 */
+  function migrateColorVolumes(o){
+    var changed=false;
+    o.books=Array.isArray(o.books)?o.books:[];
+    for(var i=0;i<o.books.length;i++){
+      var b=o.books[i]; if(!b) continue;
+      var cs=canonSubject(b.subject);
+      if(cs&&cs!==b.subject){ b.subject=cs; changed=true; }
+    }
+    for(var s=0;s<COLOR_SUBJECTS.length;s++){
+      var sub=COLOR_SUBJECTS[s], v1=null, v2=null;
+      for(var j=0;j<o.books.length;j++){
+        var bb=o.books[j]; if(!bb||canonSubject(bb.subject)!==sub) continue;
+        var vv=colorVolume(bb.title);
+        if(vv===1&&!v1) v1=bb;
+        else if(vv===2&&!v2) v2=bb;
+      }
+      if(v1){
+        if(v1.title!=='컬러링 Vol.1'){ v1.title='컬러링 Vol.1'; changed=true; }
+        if(!v1.status){ v1.status='기획'; changed=true; }
+      }else{ v1=insertColorBook(o.books,sub,1); changed=true; }
+      if(v2){
+        if(v2.title!=='컬러링 Vol.2'){ v2.title='컬러링 Vol.2'; changed=true; }
+        if(!v2.status){ v2.status='기획'; changed=true; }
+      }else{ v2=insertColorBook(o.books,sub,2); changed=true; }
+    }
+    /* 지정한 고교 과목 순서로 다시 정렬 (권 안의 순서는 그대로) */
+    var sorted=sortBooksBySubject(o.books);
+    for(var q=0;q<sorted.length;q++){ if(sorted[q]!==o.books[q]){ changed=true; } }
+    o.books=sorted;
+    return changed;
+  }
   function defaultBooks(){
     return [
-      {id:'bk_da_s',subject:'대수',title:'스케치',status:'완간',note:'145쪽 · 기본 개념서'},
-      {id:'bk_da_d',subject:'대수',title:'드로잉',status:'완간',note:'61쪽 · 유형 부교재'},
-      {id:'bk_da_c',subject:'대수',title:'컬러링',status:'완간',note:'136쪽 · 실전 심화'},
       {id:'bk_cm1_s',subject:'공통수학1',title:'스케치',status:'완간',note:'93쪽 · 기본 개념서'},
       {id:'bk_cm1_d',subject:'공통수학1',title:'드로잉',status:'완간',note:'53쪽 · 유형 부교재'},
       {id:'bk_cm1_c',subject:'공통수학1',title:'컬러링 Vol.1',status:'완간',note:'130쪽 · 실전 심화'},
+      {id:'bk_cm1_c2',subject:'공통수학1',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
       {id:'bk_cm2_s',subject:'공통수학2',title:'스케치',status:'완간',note:'124쪽 · 기본 개념서'},
       {id:'bk_cm2_d',subject:'공통수학2',title:'드로잉',status:'완간',note:'67쪽 · 유형 부교재'},
       {id:'bk_cm2_c',subject:'공통수학2',title:'컬러링 Vol.1',status:'완간',note:'136쪽 · 실전 심화'},
+      {id:'bk_cm2_c2',subject:'공통수학2',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
+      {id:'bk_da_s',subject:'대수',title:'스케치',status:'완간',note:'145쪽 · 기본 개념서'},
+      {id:'bk_da_d',subject:'대수',title:'드로잉',status:'완간',note:'61쪽 · 유형 부교재'},
+      {id:'bk_da_c',subject:'대수',title:'컬러링 Vol.1',status:'완간',note:'136쪽 · 실전 심화'},
+      {id:'bk_da_c2',subject:'대수',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
       {id:'bk_mi1_s',subject:'미적분Ⅰ',title:'스케치',status:'완간',note:'116쪽 · 해설 44쪽'},
       {id:'bk_mi1_d',subject:'미적분Ⅰ',title:'드로잉',status:'완간',note:'141쪽 · 해설 114쪽 · 64 THEME 768문항'},
-      {id:'bk_mi1_c',subject:'미적분Ⅰ',title:'컬러링',status:'기획',note:'고쟁이 Step 2 후반~일품급 예정'},
+      {id:'bk_mi1_c',subject:'미적분Ⅰ',title:'컬러링 Vol.1',status:'기획',note:'고쟁이 Step 2 후반~일품급 예정'},
+      {id:'bk_mi1_c2',subject:'미적분Ⅰ',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
+      {id:'bk_ps_c1',subject:'확률과 통계',title:'컬러링 Vol.1',status:'기획',note:'1권 예정 · 미착수'},
+      {id:'bk_ps_c2',subject:'확률과 통계',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
+      {id:'bk_mi2_c1',subject:'미적분Ⅱ',title:'컬러링 Vol.1',status:'기획',note:'1권 예정 · 미착수'},
+      {id:'bk_mi2_c2',subject:'미적분Ⅱ',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
+      {id:'bk_ge_c1',subject:'기하',title:'컬러링 Vol.1',status:'기획',note:'1권 예정 · 미착수'},
+      {id:'bk_ge_c2',subject:'기하',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
       {id:'bk_m31_s',subject:'중3-1',title:'스케치',status:'완간',note:'97쪽 · 해설 36쪽'},
       {id:'bk_m31_d',subject:'중3-1',title:'드로잉',status:'기획',note:'「스케치」와 1:1 싱크 예정'},
       {id:'bk_m32_s',subject:'중3-2',title:'스케치',status:'완간',note:'66쪽 · 해설 23쪽'},
@@ -893,7 +997,8 @@
       ],
       tasks:tasks1201(), consults:[], tuition:[], expenses:[],
       books:defaultBooks(), promos:defaultPromos(),
-      ui:{tab:'work',day:null,grade:'all',student:null,todoFilter:'all',taskFilter:'all',stuSec:'tt',stage:'all',bookFilter:'all',openSec:'prep',month:null}
+      ui:{tab:'work',day:null,grade:'all',student:null,todoFilter:'all',taskFilter:'all',stuSec:'tt',stage:'all',bookFilter:'all',openSec:'prep',month:null},
+      migC:'color-vol2-1'
     };
   }
 
@@ -989,6 +1094,14 @@
             if(pv&&pt.detail===pv.old) pt.detail=pv.neu;
           }
           o.mig1201b='prep-1201-1'; dirty=true;
+        }
+      }catch(e){}
+
+      /* 고교 컬러링을 Vol.1 · Vol.2 2권으로 한 번만 나눈다 (기존 상태·메모는 Vol.1에 그대로) */
+      try{
+        if(o.migC!=='color-vol2-1'){
+          migrateColorVolumes(o);
+          o.migC='color-vol2-1'; dirty=true;
         }
       }catch(e){}
       if(dirty){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
@@ -1589,6 +1702,7 @@
     }
     var subjects=[];
     list.forEach(function(b){ if(subjects.indexOf(b.subject)<0) subjects.push(b.subject); });
+    subjects=sortSubjects(subjects);
     $('bookList').innerHTML=subjects.map(function(sub){
       var items=list.filter(function(b){return b.subject===sub});
       var dn=items.filter(function(b){return b.status==='완간'}).length;
@@ -2315,8 +2429,9 @@
           books:Array.isArray(o.books)&&o.books.length?o.books:defaultBooks(),
           promos:Array.isArray(o.promos)&&o.promos.length?o.promos:defaultPromos(),
           ui:Object.assign({tab:'work',day:null,grade:'all',student:null,todoFilter:'all',taskFilter:'all',stuSec:'tt',stage:'all',bookFilter:'all',openSec:'prep',month:null},o.ui||{}),
-          mig:o.mig,mig2:'v2-tabs-1'
+          mig:o.mig,mig2:'v2-tabs-1',migC:o.migC
         };
+        if(state.migC!=='color-vol2-1'){ migrateColorVolumes(state); state.migC='color-vol2-1'; }
         save(); renderAll(); goTab(state.ui.tab||'work'); toast('백업을 불러왔어요');
       }catch(err){ toast('불러올 수 없는 파일이에요 (JSON 백업 파일인지 확인해 주세요)'); }
     };

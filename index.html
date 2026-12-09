@@ -843,6 +843,17 @@
        note:'하루 3강(약 2시간) + 워크북 15~20문항 · 12/8~29 평일 3강이면 12월 말 완강'}
     ];
   }
+  /* 2026-12-09 하루 할 일 3가지 — 고유 ID(t1209_n)로 한 번만 들어가고 기존 기록은 건드리지 않는다 */
+  function tasks1209(){
+    return [
+      {id:'t1209_1',title:'오전 헬스장 운동',cat:'기타',due:'2026-12-09',done:false,
+       note:'평일 오전 루틴 · 짧게라도 매일 · 끝나고 시발점 8~11강'},
+      {id:'t1209_2',title:'공통수학1 시발점 8~11강 수강',cat:'수업',due:'2026-12-09',done:false,
+       note:'12/8까지 7/43강(16%) · 8·9·10·11강 4강 → 끝나면 11/43강(26%) · 워크북 병행'},
+      {id:'t1209_3',title:'동안고 수업 준비하기',cat:'수업',due:'2026-12-09',done:false,
+       note:'동안고 고1 수업 자료 · 12/6 제작한 1-2 기말 예상 A·B·C회 점검'}
+    ];
+  }
   /* ---- 고교 「컬러링」은 Vol.1 · Vol.2 2권 (2026-12-01) ---- */
   /* 과목 표시 순서: 공통수학1 → 공통수학2 → 대수 → 미적분1 → 확률과 통계 → 미적분2 → 기하 */
   var COLOR_SUBJECTS=['공통수학1','공통수학2','대수','미적분Ⅰ','확률과 통계','미적분Ⅱ','기하'];
@@ -1030,7 +1041,7 @@
         {id:'t10',title:"네이버 플레이스 '윤곽수학' 등록 및 블로그 첫 글 발행",detail:'플레이스 등록 후 블로그 첫 글 연결 · 학원법 사전홍보 문구 주의',done:false,due:'2026-12-15'},
         {id:'t11',title:'미니가전·책걸상·화이트보드 구매 및 세팅',detail:'공사 마감일 맞춰 배송 지정 · 책걸상 4세트 · 미니 냉장고/전자레인지',done:false,due:'2026-12-28'}
       ],
-      tasks:tasks1201().concat(tasks1207(),tasks1208()), consults:[], tuition:[], expenses:[],
+      tasks:tasks1201().concat(tasks1207(),tasks1208(),tasks1209()), consults:[], tuition:[], expenses:[],
       books:defaultBooks(), promos:defaultPromos(),
       ui:{tab:'work',day:null,grade:'all',student:null,todoFilter:'all',taskFilter:'all',stuSec:'tt',stage:'all',bookFilter:'all',openSec:'prep',month:null},
       migC:'color-vol2-1'
@@ -1147,6 +1158,37 @@
             o.tasks.push(sd8);
           }
           o.mig1208='tasks-1208-1'; dirty=true;
+        }
+      }catch(e){}
+
+      /* 2026-12-09 할 일 3가지: 고유 ID로 중복을 막으며 한 번만 넣는다 (기존 할 일·체크 상태는 그대로) */
+      try{
+        if(o.mig1209!=='tasks-1209-1'){
+          var seed1209=tasks1209();
+          o.tasks=Array.isArray(o.tasks)?o.tasks:[];
+          var seen1209={};
+          for(var t9i=0;t9i<o.tasks.length;t9i++){
+            var t9k=o.tasks[t9i]; if(!t9k) continue;
+            if(t9k.id) seen1209[t9k.id]=1;
+            if(t9k.due==='2026-12-09'&&t9k.title) seen1209['#'+t9k.title]=1;
+          }
+          for(var t9s=0;t9s<seed1209.length;t9s++){
+            var sd9=seed1209[t9s];
+            if(seen1209[sd9.id]||seen1209['#'+sd9.title]) continue;
+            o.tasks.push(sd9);
+          }
+          o.mig1209='tasks-1209-1'; dirty=true;
+        }
+      }catch(e){}
+
+      /* 12/8 시발점 2~4강은 실제로 7강까지 나가 완료 처리한다 (한 번만 · 이미 완료면 그대로) */
+      try{
+        if(o.mig1209b!=='done-1208-1'){
+          for(var d8i=0;d8i<o.tasks.length;d8i++){
+            var d8k=o.tasks[d8i]; if(!d8k) continue;
+            if(d8k.id==='t1208_3') d8k.done=true;
+          }
+          o.mig1209b='done-1208-1'; dirty=true;
         }
       }catch(e){}
 
@@ -1663,18 +1705,18 @@
   }
 
   /* ---------------- 개원준비 ---------------- */
-  /* 진행 현황 카드 — 12/8 기준 인테리어·시발점 진행 상황을 한 줄씩 */
+  /* 진행 현황 카드 — 12/9 기준 인테리어·시발점 진행 상황을 한 줄씩 */
   function renderNow(){
     var el=$('nowCard'); if(!el) return;
-    var done=1, total=43, pct=Math.max(1,Math.round(done/total*100));
+    var done=7, total=43, pct=Math.max(1,Math.round(done/total*100));
     el.innerHTML=
-      '<div class="nowhead"><b>진행 현황</b><span class="chip">12/8 기준</span></div>'+
+      '<div class="nowhead"><b>진행 현황</b><span class="chip">12/9 기준</span></div>'+
       '<div class="nowrow"><span class="nowico">🛠️</span><div class="nowbody">'+
         '<div class="nowk">인테리어 · 508호</div>'+
         '<div class="nowt">12/7 타업체 실측 완료 · 간판은 12/8 오전 디자인 시안 재요청</div></div></div>'+
       '<div class="nowrow"><span class="nowico">📘</span><div class="nowbody">'+
         '<div class="nowk">시발점 공통수학1 · '+done+' / '+total+'강</div>'+
-        '<div class="nowt">12/8~29 평일 하루 3강 → 12월 말 완강 목표</div>'+
+        '<div class="nowt">12/8에 2~7강 완료 · 12/9 8~11강 → 12월 말 완강 목표</div>'+
         '<div class="nowbar"><i style="width:'+pct+'%"></i></div></div></div>';
   }
   function renderTodos(){

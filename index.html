@@ -488,6 +488,93 @@
     *{animation-duration:.01ms!important;transition-duration:.01ms!important}
   }
 
+
+  /* ================= v4: 학생별 커리큘럼·진도 자동 스케줄러 ================= */
+  .schip{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1.2;padding:5px 10px}
+  .schip .s2{font-size:9.5px;font-weight:750;color:#9A7E60;letter-spacing:-.01em;max-width:158px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .schip.done .s2{color:#3F7A5C}
+  .curtabs{display:flex;gap:3px;padding:4px;background:#F4EBDD;border:1px solid var(--line2);border-radius:13px;margin:0 0 12px}
+  .curtabs button{flex:1 1 0;min-width:0;border:0;background:transparent;border-radius:10px;padding:8px 6px;font-size:12px;
+    font-weight:800;color:#7E664E;cursor:pointer;letter-spacing:-.02em;white-space:nowrap}
+  .curtabs button[aria-selected="true"]{background:#fff;color:var(--brown-d);box-shadow:0 3px 8px -4px rgba(88,58,32,.45)}
+  .refbox{border:1px solid rgba(139,94,60,.16);background:linear-gradient(178deg,#FFFDF8,#FBF3E6);border-radius:14px;
+    padding:11px 12px;margin:0 0 11px}
+  .refbox .rb-h{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:850;color:#A0764E;letter-spacing:.03em;
+    flex-wrap:wrap}
+  .refbox .rb-h .chip{margin-left:auto}
+  .refbox .rb-k{font-size:10px;font-weight:800;color:#A0907E;margin-top:8px;letter-spacing:.02em}
+  .refbox .rb-v{font-size:12.8px;font-weight:800;color:#4A3627;line-height:1.4;margin-top:1px;word-break:keep-all}
+  .refbox .rb-v.test{color:#256B4E}
+  .refbox .rb-sub{font-size:11px;font-weight:700;color:#8A725C;margin-top:5px;line-height:1.45;word-break:keep-all}
+  .curgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .curgrid .f{margin:0 0 4px}
+  .daypick{display:flex;gap:5px;flex-wrap:wrap;margin:2px 0 6px;align-items:center}
+  .daybtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:800;
+    color:#8A725C;cursor:pointer;transition:.14s}
+  .daybtn:hover{background:#FFF8EE}
+  .daybtn.on{background:linear-gradient(178deg,#B57E55,#8E5A35);border-color:transparent;color:#fff;
+    box-shadow:0 8px 14px -10px rgba(110,64,28,.9)}
+  .curstat{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 6px;font-size:11.5px}
+  .curstat .cbar{flex:1 1 120px;height:7px;border-radius:99px;background:#EFE4D3;overflow:hidden;min-width:80px}
+  .curstat .cbar i{display:block;height:100%;background:linear-gradient(90deg,#B57E55,#8E5A35)}
+  .curstat b{font-size:12px;font-weight:850;color:#5E4230;letter-spacing:-.02em}
+  .curstat span{font-size:11px;font-weight:700;color:var(--muted)}
+  .plan{display:flex;flex-direction:column;gap:5px;margin-top:2px}
+  .phead{display:grid;grid-template-columns:44px 54px minmax(0,1fr) minmax(0,.92fr) 22px;gap:6px;padding:0 8px;
+    margin:9px 0 3px;font-size:9.5px;font-weight:850;color:#A0907E;letter-spacing:.02em}
+  .prow{display:grid;grid-template-columns:44px 54px minmax(0,1fr) minmax(0,.92fr) 22px;gap:6px;align-items:center;
+    background:#fff;border:1px solid var(--line2);border-radius:11px;padding:7px 8px;font-size:11.5px}
+  .prow.done{background:#F6FBF8;border-color:#DCEAE1}
+  .prow.next{border-color:#E0C3A8;box-shadow:0 0 0 2px rgba(181,126,85,.10)}
+  .prow .pn{display:flex;align-items:center;gap:4px;justify-content:flex-start;font-size:10.5px;font-weight:850;color:#8A5B33;
+    font-variant-numeric:tabular-nums}
+  .prow .pn i{font-style:normal}
+  .prow .pn input{width:15px;height:15px;accent-color:#8B5E3C;margin:0;cursor:pointer}
+  .prow .pd{font-size:10.5px;font-weight:750;color:#7E6C5C;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .prow .pg{font-weight:800;color:#4A3A2C;line-height:1.35;word-break:keep-all}
+  .prow .pt{font-size:10px;font-weight:750;color:#256B4E;line-height:1.35;word-break:keep-all}
+  .prow .px{border:0;background:transparent;color:#B7A794;font-size:12px;cursor:pointer;padding:0 1px;line-height:1}
+  .prow .px:hover{color:#8B5E3C}
+  .prow.edit{grid-template-columns:1fr;padding:9px}
+  .prow.edit .pn,.prow.edit .pd{justify-content:flex-start;color:#8A5B33}
+  .prow .pedit{display:flex;flex-direction:column;gap:5px;margin-top:3px}
+  .prow .pedit input{font-size:11.5px;padding:6px 8px;border-radius:8px}
+  .prow .pedit .pacts{display:flex;gap:5px}
+  .curnote{font-size:10.6px;font-weight:700;color:var(--muted);line-height:1.55;margin:8px 0 0;word-break:keep-all}
+  .curlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:6px}
+  .curcard{display:flex;flex-direction:column;gap:5px;background:#fff;border:1px solid var(--line2);border-radius:15px;
+    padding:11px 12px;cursor:pointer;text-align:left;box-shadow:var(--sh);transition:.15s;min-width:0;font:inherit;color:inherit}
+  .curcard:hover{border-color:var(--brown-l);transform:translateY(-1px)}
+  .curcard .cn{display:flex;align-items:baseline;gap:5px;font-size:13px;font-weight:850;letter-spacing:-.03em;min-width:0}
+  .curcard .cn small{font-size:10px;font-weight:750;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .curcard .cb{font-size:10.5px;font-weight:800;color:#8A5B33;line-height:1.35;word-break:keep-all}
+  .curcard .cgoal{font-size:11px;font-weight:700;color:#5B4B3D;line-height:1.4;word-break:keep-all}
+  .curcard .ctest{font-size:10.2px;font-weight:750;color:#256B4E;line-height:1.4;word-break:keep-all}
+  .curcard .cbar{height:6px;border-radius:99px;background:#F0E6D7;overflow:hidden}
+  .curcard .cbar i{display:block;height:100%;background:linear-gradient(90deg,#B57E55,#8E5A35)}
+  .curcard .cp{font-size:9.8px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+  .curcard.empty{border-style:dashed;background:#FDFAF4;box-shadow:none}
+  .sectitle{display:flex;align-items:center;gap:8px;margin:20px 2px 4px;flex-wrap:wrap}
+  .sectitle b{font-size:14px;font-weight:850;letter-spacing:-.035em;color:#5E4230}
+  .sectitle .muted{font-size:11px;font-weight:700}
+  .sectitle .btn,.sectitle .mini-btn{margin-left:auto}
+  @media (max-width:860px){
+    .curlist{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    .curlist{grid-template-columns:1fr}
+    .curgrid{grid-template-columns:1fr}
+    .prow,.phead{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline}
+    .phead{display:none}
+    .prow .pn{order:1}
+    .prow .pd{order:2}
+    .prow .px{order:3;margin-left:auto}
+    .prow .pg{order:4;flex:1 1 100%;padding-left:2px}
+    .prow .pt{order:5;flex:1 1 100%;padding-left:2px}
+    .prow.edit{display:flex;flex-direction:column;align-items:stretch}
+  }
+
   /* ================= v2: 6분야 탭 ================= */
   main.wrap{padding:20px 20px 40px}
   .tabs-in{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:8px 20px;overflow:visible}
@@ -658,7 +745,7 @@
     <div class="sechead">
       <div>
         <h2>시간표·진도</h2>
-        <p>반을 눌러 학생을 배정하고, 오늘 진도·숙제·태도를 기록하세요</p>
+        <p>학생 이름을 누르면 오늘 목표 진도·누적 TEST와 날짜별 개인 진도표가 열립니다</p>
       </div>
       <div class="schedtools">
         <button class="btn btn-ghost sm" id="schedFullBtn" data-action="sched-full" aria-pressed="false">⛶ 전체화면</button>
@@ -1193,6 +1280,9 @@
       var d=defaults();
       o.lessons=Array.isArray(o.lessons)?o.lessons:d.lessons;
       o.students=Array.isArray(o.students)?o.students:d.students;
+      for(var sc=0;sc<o.students.length;sc++){
+        if(o.students[sc]&&o.students[sc].cur) normalizeCur(o.students[sc].cur);
+      }
       o.reports=Array.isArray(o.reports)?o.reports:[];
       o.todos=Array.isArray(o.todos)?o.todos:d.todos;
       o.tasks=Array.isArray(o.tasks)?o.tasks:[];
@@ -1748,7 +1838,7 @@
         '<span class="ava" style="background:'+t.bg+';color:'+t.fg+'">'+esc((s.name||'?').charAt(0))+'</span>'+
         '<span class="sinfo"><span class="sname">'+esc(s.name)+'</span>'+
         '<span class="ssub">'+esc(s.school)+' '+esc(s.grade)+' · 현재 '+esc(s.current||'-')+' → 목표 '+esc(s.target||'-')+'</span>'+
-        '<span class="smeta"><span class="badge br">'+esc(s.track||'교재 미정')+'</span><span class="badge">메모 '+memos.length+'</span>'+
+        '<span class="smeta"><span class="badge br">'+esc(s.track||'교재 미정')+'</span><span class="badge">'+(s.cur&&s.cur.plan&&s.cur.plan.length?'진도 '+curDoneCount(s.cur.plan)+'/'+s.cur.plan.length:'진도 미설정')+'</span><span class="badge">메모 '+memos.length+'</span>'+
         (last?'<span class="muted" style="font-size:10px">최근 '+esc(last.date)+'</span>':'')+'</span></span>'+
         '<span class="chev">›</span></button>';
     }).join('');
@@ -1768,6 +1858,7 @@
       '<div class="dacts"><button class="icobtn" data-action="edit-student" data-id="'+s.id+'" title="학생 정보 수정">✎</button>'+
       '<button class="icobtn" data-action="del-student" data-id="'+s.id+'" title="학생 삭제">🗑</button></div></div>'+
       '<div class="kv"><div><k>메모</k><b>'+memos.length+'건</b></div><div><k>최근 기록</k><b>'+(memos[0]?esc(memos[0].date):'-')+'</b></div></div>'+
+      curDetailHTML(s)+
       '<div class="memof">'+
         '<div class="row2"><select id="mType" aria-label="메모 종류">'+types.map(function(x){return '<option>'+x+'</option>'}).join('')+'</select>'+
         '<input type="date" id="mDate" value="'+ymd(new Date())+'" aria-label="메모 날짜"></div>'+
@@ -2213,7 +2304,15 @@
 
   function stuChipHTML(b,day,s){
     var done=hasRecToday(b.id,s.id);
-    return '<button class="schip'+(done?' done':'')+'" data-action="sched-student" data-day="'+day+'" data-block="'+esc(b.id)+'" data-student="'+esc(s.id)+'" title="'+(done?'오늘 기록 있음':'진도 기록하기')+'">'+esc(s.name)+(done?' ✓':'')+'</button>';
+    var cur=s.cur, line='', tip=done?'오늘 기록 있음':'진도 기록하기';
+    if(cur&&cur.plan&&cur.plan.length){
+      var d=curDoneCount(cur.plan), tot=cur.plan.length, nx=curNext(cur);
+      line='<span class="s2">'+esc(curShort(cur))+' · '+d+'/'+tot+'</span>';
+      tip=curShort(cur)+' '+d+'/'+tot+'회차'+(nx?' · 다음 '+nx.entry.goal:' · 완료');
+    }else{
+      line='<span class="s2">진도 미설정</span>';
+    }
+    return '<button class="schip'+(done?' done':'')+'" data-action="sched-student" data-day="'+day+'" data-block="'+esc(b.id)+'" data-student="'+esc(s.id)+'" title="'+esc(tip)+'">'+esc(s.name)+(done?' ✓':'')+line+'</button>';
   }
   function blockHTML(day,b){
     var sts=(b.students||[]).map(stuById).filter(function(x){return !!x});
@@ -2240,7 +2339,10 @@
       return '<div class="schedgroup"><div class="ghead"><b>'+g.title+'</b><span class="muted">'+g.sub+'</span></div>'+
         '<div class="schedgrid">'+schedList(g.key).map(function(b){return blockHTML(g.key,b)}).join('')+'</div></div>';
     }).join('')+
-      '<div class="tblock off"><span class="tb-name">일요일</span><span class="stunone">휴무 · 수업이 없습니다</span></div>';
+      '<div class="tblock off"><span class="tb-name">일요일</span><span class="stunone">휴무 · 수업이 없습니다</span></div>'+
+      '<div class="sectitle"><b>학생별 커리큘럼 현황</b><span class="muted">학생 이름을 누르면 진도표·오늘 목표가 열립니다</span></div>'+
+      '<div class="curlist" id="curList"></div>';
+    renderCurList();
   }
   function renderSchedSat(){
     var el=$('schedSat'); if(!el) return;
@@ -2278,6 +2380,7 @@
         (r.attend?'<span class="chip '+attendCls(r.attend)+'">'+esc(r.attend)+'</span>':'')+
         (r.hw?'<span class="chip">숙제 '+esc(r.hw)+'</span>':'')+
         (r.att?'<span class="chip">태도 '+esc(r.att)+'</span>':'')+
+        (r.testResult?'<span class="chip sage">TEST '+esc(r.testResult)+'</span>':'')+
         '<span style="margin-left:auto;display:flex;gap:4px">'+
           '<button class="mini-btn" data-action="sched-report" data-id="'+esc(r.id)+'">리포트</button>'+
           '<button class="mini-btn dn" data-action="sched-del-rec" data-id="'+esc(r.id)+'">삭제</button></span></div>'+
@@ -2342,19 +2445,16 @@
         (r.attend?'<span class="chip '+attendCls(r.attend)+'">'+esc(r.attend)+'</span>':'')+
         (r.hw?'<span class="chip">숙제 '+esc(r.hw)+'</span>':'')+
         (r.att?'<span class="chip">태도 '+esc(r.att)+'</span>':'')+
+        (r.testResult?'<span class="chip sage">TEST '+esc(r.testResult)+'</span>':'')+
         '<span style="margin-left:auto;display:flex;gap:4px">'+
           '<button class="mini-btn" data-action="sched-report" data-id="'+esc(r.id)+'">리포트</button>'+
           '<button class="mini-btn dn" data-action="sched-del-rec" data-id="'+esc(r.id)+'">삭제</button></span></div>'+
         '<div class="hmini-p">'+esc(r.plan||r.homework||r.memo||'-')+'</div></div>';
     }).join('');
   }
-  function openProgress(day,blockId,studentId){
-    var b=schedFind(day,blockId); if(!b) return;
-    var st=studentId?stuById(studentId):null;
-    pg={day:day,block:blockId,student:st?st.id:'',attend:'출석',hw:'',att:''};
-    var body=
-      '<div class="grid2"><div><label class="f">날짜</label><input type="date" id="pgDate" value="'+ymd(new Date())+'"></div>'+
-      '<div><label class="f">대상</label><div class="pgwho">'+esc(b.name)+' · '+(st?esc(st.name):'반 전체')+'</div></div></div>'+
+  function classProgressBody(b){
+    return '<div class="grid2"><div><label class="f">날짜</label><input type="date" id="pgDate" value="'+ymd(new Date())+'"></div>'+
+      '<div><label class="f">대상</label><div class="pgwho">'+esc(b.name)+' · 반 전체</div></div></div>'+
       '<label class="f">출결</label>'+pickRow('attend',['출석','지각','결석','보강'],'출석')+
       '<label class="f">숙제검사</label>'+pickRow('hw',['A','B','C','D'],'')+
       '<label class="f">수업태도</label>'+pickRow('att',['상','중','하'],'')+
@@ -2362,10 +2462,34 @@
       '<label class="f">부여 숙제 (다음 시간)</label><textarea id="pgHwNext" rows="2" placeholder="예: 스케치 04단원 8문항"></textarea>'+
       '<label class="f">단기목표</label><input type="text" id="pgGoal" placeholder="예: 이번 주 오답 0개">'+
       '<label class="f">원장 메모</label><textarea id="pgMemo" rows="2" placeholder="예: 계산 실수가 반복됨 · 다음 시간 확인"></textarea>'+
-      '<div class="pghist-h">최근 기록</div><div id="pgHist">'+pgHistHTML(blockId,st?st.id:'')+'</div>';
-    openModal({emoji:'📝',title:b.name+' 진도 기록',
-      sub:(st?st.name+' · ':'반 전체 · ')+b.target+' · '+schedTime(b),
-      body:body,wide:true,kind:'progress',
+      '<div class="pghist-h">최근 기록</div><div id="pgHist">'+pgHistHTML(b.id,'')+'</div>';
+  }
+  function openProgress(day,blockId,studentId){
+    var b=schedFind(day,blockId); if(!b) return;
+    var st=studentId?stuById(studentId):null;
+    pg={day:day,block:blockId,student:st?st.id:'',attend:'출석',hw:'',att:''};
+    if(st){
+      var days=[];
+      ['mwf','tt'].forEach(function(k){
+        schedList(k).forEach(function(bb){
+          if(bb&&(bb.students||[]).indexOf(st.id)>=0){
+            var dd=k==='mwf'?[1,3,5]:[2,4,6];
+            dd.forEach(function(x){ if(days.indexOf(x)<0) days.push(x); });
+          }
+        });
+      });
+      schedList('sat').forEach(function(bb){
+        if(bb&&(bb.students||[]).indexOf(st.id)>=0&&days.indexOf(6)<0) days.push(6);
+      });
+      days.sort();
+      hub={day:day,block:blockId,student:st.id,
+        tab:(st.cur&&st.cur.plan&&st.cur.plan.length)?'today':'cur',edit:-1,
+        days:(st.cur&&st.cur.days)?st.cur.days.slice():(days.length?days:[1,3,5])};
+      renderHub();
+      return;
+    }
+    openModal({emoji:'📝',title:b.name+' 진도 기록',sub:'반 전체 · '+b.target+' · '+schedTime(b),
+      body:classProgressBody(b),wide:true,kind:'progress',
       footer:'<button class="btn btn-ghost" data-action="close-modal">닫기</button>'+
         '<button class="btn btn-ghost" data-action="pg-report">리포트 미리보기</button>'+
         '<button class="btn btn-primary" data-action="pg-save">저장</button>'});
@@ -2377,11 +2501,17 @@
     var hwNext=(val('pgHwNext')||'').trim();
     var goal=(val('pgGoal')||'').trim();
     var memo=(val('pgMemo')||'').trim();
-    if(!plan&&!hwNext&&!goal&&!memo){ toast('오늘 진도나 메모를 한 줄 적어 주세요'); return null; }
+    var testRes=(val('pgTestRes')||'').trim();
+    if(!plan&&!hwNext&&!goal&&!memo&&!testRes){ toast('오늘 진도나 메모를 한 줄 적어 주세요'); return null; }
+    var idx=Number(val('pgEntry'));
+    var cur=st&&st.cur;
+    var e=(cur&&cur.plan&&isFinite(idx)&&idx>=0)?cur.plan[idx]:null;
     return {id:uid(),date:val('pgDate')||ymd(new Date()),day:pg.day,blockId:b.id,blockName:b.name,dayLabel:DAY_LABEL[pg.day]||'',
       studentId:st?st.id:'',studentName:st?st.name:'반 전체',
       attend:pg.attend||'',hw:pg.hw||'',att:pg.att||'',
-      plan:plan,homework:hwNext,goal:goal,memo:memo,createdAt:Date.now()};
+      plan:plan,homework:hwNext,goal:goal,memo:memo,testResult:testRes,
+      curGoal:e?e.goal:'',curTest:(e&&e.test)?e.test.label:'',planNo:e?e.no:0,entryIdx:e?idx:-1,
+      book:cur?curShort(cur):'',createdAt:Date.now()};
   }
   function openStudentPicker(day,blockId){
     var b=schedFind(day,blockId); if(!b) return;
@@ -2416,6 +2546,11 @@
 
   /* ---- 학부모 리포트 ---- */
   var lastReport=null;
+  function reportSections(rec){
+    var a=[['오늘 진도',rec.plan],['오늘 본 TEST 범위',rec.curTest],['TEST 결과',rec.testResult],
+      ['다음 숙제',rec.homework],['단기목표',rec.goal],['원장 코멘트',rec.memo]];
+    return a.filter(function(x){return !!x[1]});
+  }
   function reportPlain(rec){
     var L=['[윤곽수학 수업 리포트]',
       reportDateLine(rec.date)+' · '+(rec.blockName||'')+(rec.dayLabel?' ('+rec.dayLabel+'반)':''),
@@ -2426,6 +2561,8 @@
     if(rec.att) meta.push('수업태도 '+rec.att);
     if(meta.length) L.push(meta.join(' / '));
     if(rec.plan){ L.push('','오늘 진도'); L.push(rec.plan); }
+    if(rec.curTest){ L.push('','오늘 본 TEST 범위'); L.push(rec.curTest); }
+    if(rec.testResult){ L.push('','TEST 결과'); L.push(rec.testResult); }
     if(rec.homework){ L.push('','다음 숙제'); L.push(rec.homework); }
     if(rec.goal){ L.push('','단기목표'); L.push(rec.goal); }
     if(rec.memo){ L.push('','원장 코멘트'); L.push(rec.memo); }
@@ -2449,7 +2586,7 @@
       (meta.length?'<div class="rgrid" style="grid-template-columns:repeat('+meta.length+',minmax(0,1fr))">'+meta.map(function(m){
         return '<div class="rcell"><span>'+m[0]+'</span><b>'+esc(m[1])+'</b></div>';
       }).join('')+'</div>':'')+
-      sec('오늘 진도',rec.plan)+sec('다음 숙제',rec.homework)+sec('단기목표',rec.goal)+sec('원장 코멘트',rec.memo)+
+      reportSections(rec).map(function(x){return sec(x[0],x[1])}).join('')+
       '<div class="rfoot">- 윤곽수학 · 윤근호 원장</div></div>';
   }
   function openParentReport(rec){
@@ -2493,8 +2630,7 @@
     if(rec.attend) meta.push(['출결',rec.attend]);
     if(rec.hw) meta.push(['숙제검사',rec.hw]);
     if(rec.att) meta.push(['수업태도',rec.att]);
-    var secs=[];
-    [['오늘 진도',rec.plan],['다음 숙제',rec.homework],['단기목표',rec.goal],['원장 코멘트',rec.memo]].forEach(function(s){ if(s[1]) secs.push(s); });
+    var secs=reportSections(rec);
     g.textBaseline='top'; g.textAlign='left';
     var cx=X+PAD, cy=44+PAD;
     if(paint){ g.fillStyle='#8B5E3C'; g.font='800 44px '+REPORT_FONT; g.fillText('윤곽수학',cx,cy);
@@ -2542,11 +2678,7 @@
       var W=1080, X=44, CARD_W=W-88, PAD=44, CW=CARD_W-PAD*2;
       var c=document.createElement('canvas'), g=c.getContext('2d');
       g.font='650 27px '+REPORT_FONT;
-      var lines=[];
-      [rec.plan,rec.homework,rec.goal,rec.memo].forEach(function(t){ lines.push(t?wrapText(g,t,CW):null); });
-      /* 비어 있는 항목은 secs에서 빠지므로 같은 순서로 압축 */
-      var packed=[];
-      [rec.plan,rec.homework,rec.goal,rec.memo].forEach(function(t,i){ if(t) packed.push(lines[i]); });
+      var packed=reportSections(rec).map(function(x){ return wrapText(g,x[1],CW); });
       var H=paintReport(g,rec,{paint:false,lines:packed});
       c.width=W; c.height=H;
       g=c.getContext('2d');
@@ -2568,6 +2700,553 @@
         toast('리포트 이미지를 저장했습니다');
       },'image/png');
     }catch(e){ toast('이미지를 만들지 못했습니다'); }
+  }
+
+
+  /* ================= 3. 학생별 커리큘럼·진도 자동 스케줄러 =================
+     · 교재 목차: 2022 개정 개념원리(중1-1~기하) · 윤곽수학(스케치·드로잉·크로키) · 직접 입력
+     · 학생별 성적 레벨·수업 요일·완강 기간을 받아 회차별 목표 진도와 누적복습형 TEST 범위를 배분한다. */
+  var CUR_VERSION=1;
+  var CUR_LEVELS=['상','중상','중','중하','하'];
+  var CUR_SUBJECTS=[
+    {key:'중1-1',grp:'중등',units:[
+      ['Ⅰ. 소인수분해','소인수분해'],['Ⅰ. 소인수분해','최대공약수와 최소공배수'],
+      ['Ⅱ. 정수와 유리수','정수와 유리수'],['Ⅱ. 정수와 유리수','정수와 유리수의 계산'],
+      ['Ⅲ. 문자와 식','문자의 사용과 식의 계산'],['Ⅲ. 문자와 식','일차방정식의 풀이'],['Ⅲ. 문자와 식','일차방정식의 활용'],
+      ['Ⅳ. 좌표평면과 그래프','좌표와 그래프'],['Ⅳ. 좌표평면과 그래프','정비례와 반비례']]},
+    {key:'중1-2',grp:'중등',units:[
+      ['Ⅰ. 기본 도형','기본 도형'],['Ⅰ. 기본 도형','위치 관계'],['Ⅰ. 기본 도형','작도와 합동'],
+      ['Ⅱ. 평면도형','다각형'],['Ⅱ. 평면도형','원과 부채꼴'],
+      ['Ⅲ. 입체도형','다면체와 회전체'],['Ⅲ. 입체도형','입체도형의 겉넓이와 부피'],
+      ['Ⅳ. 통계','대푯값'],['Ⅳ. 통계','도수분포표와 상대도수']]},
+    {key:'중2-1',grp:'중등',units:[
+      ['Ⅰ. 유리수와 순환소수','유리수와 순환소수'],
+      ['Ⅱ. 식의 계산','단항식의 계산'],['Ⅱ. 식의 계산','다항식의 계산'],
+      ['Ⅲ. 일차부등식','일차부등식'],['Ⅲ. 일차부등식','일차부등식의 활용'],
+      ['Ⅳ. 연립일차방정식','연립일차방정식'],['Ⅳ. 연립일차방정식','연립일차방정식의 활용'],
+      ['Ⅴ. 일차함수','일차함수와 그 그래프'],['Ⅴ. 일차함수','일차함수와 일차방정식의 관계']]},
+    {key:'중2-2',grp:'중등',units:[
+      ['Ⅰ. 삼각형의 성질','이등변삼각형'],['Ⅰ. 삼각형의 성질','삼각형의 외심과 내심'],
+      ['Ⅱ. 사각형의 성질','평행사변형'],['Ⅱ. 사각형의 성질','여러 가지 사각형'],
+      ['Ⅲ. 도형의 닮음과 피타고라스 정리','도형의 닮음'],['Ⅲ. 도형의 닮음과 피타고라스 정리','평행선과 선분의 길이의 비'],
+      ['Ⅲ. 도형의 닮음과 피타고라스 정리','삼각형의 무게중심'],['Ⅲ. 도형의 닮음과 피타고라스 정리','피타고라스 정리'],
+      ['Ⅳ. 확률','경우의 수'],['Ⅳ. 확률','확률']]},
+    {key:'중3-1',grp:'중등',units:[
+      ['Ⅰ. 실수와 그 연산','제곱근과 그 실수'],['Ⅰ. 실수와 그 연산','근호를 포함한 식의 계산'],
+      ['Ⅱ. 다항식의 곱셈과 인수분해','다항식의 곱셈'],['Ⅱ. 다항식의 곱셈과 인수분해','다항식의 인수분해'],
+      ['Ⅲ. 이차방정식','이차방정식의 풀이'],['Ⅲ. 이차방정식','이차방정식의 활용'],
+      ['Ⅳ. 이차함수','이차함수의 그래프(1)'],['Ⅳ. 이차함수','이차함수의 그래프(2)']]},
+    {key:'중3-2',grp:'중등',units:[
+      ['Ⅰ. 삼각비','삼각비'],['Ⅰ. 삼각비','삼각비의 활용'],
+      ['Ⅱ. 원의 성질','원과 직선'],['Ⅱ. 원의 성질','원주각'],
+      ['Ⅲ. 통계','산포도'],['Ⅲ. 통계','상자그림과 산점도']]},
+    {key:'공통수학1',grp:'고등',units:[
+      ['Ⅰ. 다항식','다항식의 연산'],['Ⅰ. 다항식','항등식과 나머지정리'],['Ⅰ. 다항식','인수분해'],
+      ['Ⅱ. 방정식과 부등식','복소수'],['Ⅱ. 방정식과 부등식','이차방정식'],['Ⅱ. 방정식과 부등식','이차방정식과 이차함수'],
+      ['Ⅱ. 방정식과 부등식','여러 가지 방정식'],['Ⅱ. 방정식과 부등식','여러 가지 부등식'],
+      ['Ⅲ. 경우의 수','경우의 수와 순열'],['Ⅲ. 경우의 수','조합'],['Ⅳ. 행렬','행렬']]},
+    {key:'공통수학2',grp:'고등',units:[
+      ['Ⅰ. 도형의 방정식','평면좌표'],['Ⅰ. 도형의 방정식','직선의 방정식'],['Ⅰ. 도형의 방정식','원의 방정식'],
+      ['Ⅰ. 도형의 방정식','도형의 이동'],
+      ['Ⅱ. 집합과 명제','집합의 뜻과 포함 관계'],['Ⅱ. 집합과 명제','집합의 연산'],['Ⅱ. 집합과 명제','명제'],
+      ['Ⅲ. 함수','함수'],['Ⅲ. 함수','유리함수'],['Ⅲ. 함수','무리함수']]},
+    {key:'대수',grp:'고등',units:[
+      ['Ⅰ. 지수함수와 로그함수','지수'],['Ⅰ. 지수함수와 로그함수','로그'],['Ⅰ. 지수함수와 로그함수','지수함수'],
+      ['Ⅰ. 지수함수와 로그함수','로그함수'],
+      ['Ⅱ. 삼각함수','삼각함수'],['Ⅱ. 삼각함수','삼각함수의 그래프'],['Ⅱ. 삼각함수','삼각함수의 활용'],
+      ['Ⅲ. 수열','등차수열과 등비수열'],['Ⅲ. 수열','수열의 합'],['Ⅲ. 수열','수학적 귀납법']]},
+    {key:'미적분Ⅰ',grp:'고등',units:[
+      ['Ⅰ. 함수의 극한과 연속','함수의 극한'],['Ⅰ. 함수의 극한과 연속','함수의 연속'],
+      ['Ⅱ. 미분','미분계수와 도함수'],['Ⅱ. 미분','접선의 방정식과 평균값 정리'],['Ⅱ. 미분','함수의 극대·극소와 그래프'],
+      ['Ⅱ. 미분','도함수의 활용'],
+      ['Ⅲ. 적분','부정적분'],['Ⅲ. 적분','정적분'],['Ⅲ. 적분','정적분으로 정의된 함수'],['Ⅲ. 적분','정적분의 활용']]},
+    {key:'미적분Ⅱ',grp:'고등',units:[
+      ['Ⅰ. 수열의 극한','수열의 극한'],['Ⅰ. 수열의 극한','급수'],
+      ['Ⅱ. 미분법','지수함수와 로그함수의 미분'],['Ⅱ. 미분법','삼각함수의 미분'],['Ⅱ. 미분법','여러 가지 미분법'],
+      ['Ⅱ. 미분법','도함수의 활용(1)'],['Ⅱ. 미분법','도함수의 활용(2)'],
+      ['Ⅲ. 적분법','여러 가지 함수의 적분'],['Ⅲ. 적분법','치환적분법과 부분적분법'],['Ⅲ. 적분법','정적분의 활용']]},
+    {key:'확률과 통계',grp:'고등',units:[
+      ['Ⅰ. 경우의 수','여러 가지 순열'],['Ⅰ. 경우의 수','중복조합과 이항정리'],
+      ['Ⅱ. 확률','확률의 뜻과 활용'],['Ⅱ. 확률','조건부확률'],['Ⅱ. 확률','사건의 독립과 종속'],
+      ['Ⅲ. 통계','이산확률변수의 확률분포'],['Ⅲ. 통계','이항분포'],['Ⅲ. 통계','연속확률변수와 정규분포'],
+      ['Ⅲ. 통계','표본평균과 모평균의 추정'],['Ⅲ. 통계','표본비율과 모비율의 추정']]},
+    {key:'기하',grp:'고등',units:[
+      ['Ⅰ. 이차곡선','포물선'],['Ⅰ. 이차곡선','타원'],['Ⅰ. 이차곡선','쌍곡선'],['Ⅰ. 이차곡선','이차곡선과 직선'],
+      ['Ⅱ. 공간도형과 공간좌표','공간도형의 위치 관계와 삼수선의 정리'],['Ⅱ. 공간도형과 공간좌표','이면각과 정사영'],
+      ['Ⅱ. 공간도형과 공간좌표','공간좌표'],
+      ['Ⅲ. 평면벡터','벡터의 연산'],['Ⅲ. 평면벡터','벡터의 성분과 내적'],['Ⅲ. 평면벡터','직선과 원의 방정식']]}
+  ];
+
+  function curBook(key){
+    for(var i=0;i<CUR_SUBJECTS.length;i++){ if(CUR_SUBJECTS[i].key===key) return CUR_SUBJECTS[i]; }
+    return null;
+  }
+  function normalizeCur(cur){
+    if(!cur||typeof cur!=='object') return null;
+    cur.type=(cur.type==='outline'||cur.type==='custom')?cur.type:'concept';
+    cur.subject=cur.subject||'공통수학1';
+    cur.series=cur.series||'스케치';
+    cur.level=CUR_LEVELS.indexOf(cur.level)>=0?cur.level:'중';
+    cur.testMode=Math.max(1,Math.min(99,num(cur.testMode)||2));
+    var d=(Array.isArray(cur.days)?cur.days:[]).map(Number).filter(function(x){return x>=0&&x<=6});
+    cur.days=d.length?d:[1,3,5];
+    cur.start=cur.start||'';
+    cur.end=cur.end||'';
+    cur.unitMode=(cur.unitMode==='page')?'page':'unit';
+    cur.plan=(Array.isArray(cur.plan)?cur.plan:[]).filter(function(e){return !!(e&&e.date)});
+    return cur;
+  }
+  function curUnits(cur){
+    if(!cur) return [];
+    if(cur.type==='custom'){
+      if(cur.unitMode==='page'){
+        var pn=Math.max(1,Math.min(400,num(cur.pages)||100)), pout=[];
+        for(var i=0;i<pn;i++) pout.push({ch:'',name:(i+1)+'쪽'});
+        return pout;
+      }
+      var cn=Math.max(1,Math.min(60,num(cur.count)||10)), cout=[];
+      for(var j=0;j<cn;j++) cout.push({ch:'',name:(j+1)+'단원'});
+      return cout;
+    }
+    var b=curBook(cur.subject);
+    if(!b) return [];
+    return b.units.map(function(u){return {ch:u[0],name:u[1]}});
+  }
+  function curUnitWeight(cur,units,i,U){
+    var w=1;
+    if(i===U-1) w+=0.3;
+    var nm=String((units[i]&&units[i].name)||'');
+    if(/활용|심화|종합|서술|귀납/.test(nm)) w+=0.15;
+    if(cur.level==='하'||cur.level==='중하'){ if(i<U/3) w+=0.25; }
+    if(cur.level==='상'){ if(i<U/3) w-=0.08; }
+    return Math.max(0.45,w);
+  }
+  function curClassDates(cur){
+    var s=parseYmd(cur.start)||today0();
+    var e=parseYmd(cur.end);
+    if(!e){
+      var w=Math.max(1,Math.min(52,num(cur.weeks)||8));
+      e=new Date(s.getFullYear(),s.getMonth(),s.getDate()+w*7-1);
+    }
+    if(e<s) return [];
+    var days=(cur.days&&cur.days.length?cur.days:[1,3,5]).map(Number);
+    var out=[];
+    for(var d=new Date(s.getFullYear(),s.getMonth(),s.getDate()); d<=e && out.length<420; d.setDate(d.getDate()+1)){
+      if(days.indexOf(d.getDay())>=0) out.push(ymd(d));
+    }
+    return out;
+  }
+  function curSignature(cur){
+    return [cur.type,cur.series,cur.subject,cur.custom||'',cur.unitMode||'',num(cur.pages),num(cur.count),
+      (cur.days||[]).join('.'),cur.start||'',cur.end||'',num(cur.weeks),cur.level||'',num(cur.testMode)].join('|');
+  }
+  function curDateLabel(d){
+    var dt=parseYmd(d); if(!dt) return d||'';
+    return (dt.getMonth()+1)+'/'+dt.getDate()+'('+['일','월','화','수','목','금','토'][dt.getDay()]+')';
+  }
+  function curShort(cur){
+    if(!cur) return '';
+    if(cur.type==='custom'){
+      var nm=(cur.custom||'직접 입력');
+      if(cur.unitMode==='page') return nm+' '+(num(cur.pages)||100)+'쪽';
+      return nm+' '+(num(cur.count)||10)+'단원';
+    }
+    var map={'공통수학1':'공수1','공통수학2':'공수2','미적분Ⅰ':'미적Ⅰ','미적분Ⅱ':'미적Ⅱ','확률과 통계':'확통'};
+    var sub=map[cur.subject]||cur.subject||'';
+    var pre=cur.type==='outline'?(cur.series||'스케치'):'개념원리';
+    return (pre+' '+sub).trim();
+  }
+  function curUnitText(cur,units,i){
+    if(cur.type==='custom'&&cur.unitMode==='page') return (i+1)+'쪽';
+    return pad(i+1)+'. '+((units[i]&&units[i].name)||'');
+  }
+  function curSlotGoal(cur,units,i,f0,f1,s,t,cont){
+    var t1=curUnitText(cur,units,i);
+    if(cur.type==='custom'&&cur.unitMode==='page') return t1;
+    if(s>1) return t1+(cont?' 마무리':'')+' ('+(t+1)+'/'+s+')';
+    if(cont) return t1+' 마무리';
+    if(f1<0.98) return t1+' 일부';
+    return t1;
+  }
+  function curSpanText(cur,units,a,fa,b,fb){
+    var page=(cur.type==='custom'&&cur.unitMode==='page');
+    if(page){
+      var p1=Math.floor(a+fa)+1, p2=Math.max(p1,Math.ceil(b+fb));
+      return 'p.'+p1+'~'+p2+'쪽';
+    }
+    var st=curUnitText(cur,units,a), en=curUnitText(cur,units,b);
+    if(fa>0.02) st=st+' 이어서';
+    if(b>a) return st+' ~ '+en;
+    return st;
+  }
+  /* 날짜 K회에 [startPos, 단원 수] 구간을 배분한다. K가 단원 수보다 많으면 한 단원을 여러 회차로 쪼개고,
+     적으면 여러 단원을 한 회차에 묶는다. 난이도·레벨 가중치는 쪼갤 때 반영한다. */
+  function buildPlanRange(cur,units,dates,startPos,offset){
+    var U=units.length, K=dates.length;
+    if(!U) return {plan:[],warn:'교재 목차가 없습니다'};
+    if(!K) return {plan:[],warn:'수업 날짜가 0회입니다'};
+    var i0=Math.floor(Math.max(0,startPos||0));
+    var f0=Math.max(0,startPos||0)-i0;
+    if(f0>=0.999){ i0+=1; f0=0; }
+    if(i0>=U) return {plan:[],warn:'교재 끝까지 이미 완료했습니다'};
+    var parts=[];
+    for(var i=i0;i<U;i++){
+      var s0=(i===i0)?f0:0;
+      if(s0>=0.999) continue;
+      parts.push({i:i,f0:s0,f1:1,cont:(s0>0.02),w:Math.max(0.35,(1-s0)*curUnitWeight(cur,units,i,U))});
+    }
+    if(!parts.length) return {plan:[],warn:'남은 단원이 없습니다'};
+    var plan=[], n=parts.length, k=0;
+    if(K>=n){
+      var W=0; for(var a=0;a<n;a++) W+=parts[a].w;
+      var raw=[], base=[], sum=0;
+      for(var b=0;b<n;b++){ raw.push(Math.max(1,K*parts[b].w/W)); base.push(Math.floor(raw[b])); sum+=base[b]; }
+      var rem=K-sum, order=[];
+      for(var c=0;c<n;c++) order.push({i:c,f:raw[c]-Math.floor(raw[c])});
+      order.sort(function(x,y){return y.f-x.f});
+      var oi=0;
+      while(rem>0){ base[order[oi%n].i]+=1; rem-=1; oi+=1; }
+      for(var p=0;p<n;p++){
+        var part=parts[p], cnt=Math.max(1,base[p]||1), len=part.f1-part.f0;
+        for(var t=0;t<cnt;t++){
+          var x0=part.f0+len*t/cnt, x1=(t===cnt-1)?part.f1:part.f0+len*(t+1)/cnt;
+          plan.push({no:offset+k+1,date:dates[k],a:part.i,fa:x0,b:part.i,fb:x1,
+            goal:curSlotGoal(cur,units,part.i,x0,x1,cnt,t,part.cont),done:false});
+          k+=1;
+        }
+      }
+    }else{
+      var baseN=Math.floor(n/K), extra=n%K, gi=0;
+      for(var g=0;g<K;g++){
+        var size=baseN+(g<extra?1:0);
+        var first=parts[gi], last=parts[gi+size-1];
+        plan.push({no:offset+g+1,date:dates[g],a:first.i,fa:first.f0,b:last.i,fb:last.f1,
+          goal:curSpanText(cur,units,first.i,first.f0,last.i,last.f1),done:false});
+        gi+=size;
+      }
+    }
+    return {plan:plan};
+  }
+  /* 누적복습형 TEST — 1회차 진단, 이후 최근 N회차(기본 2)의 진도를 합쳐 범위를 잡는다 */
+  function curTestLabel(cur,units,plan,k){
+    var mode=Math.max(1,Math.min(99,num(cur.testMode)||2));
+    var page=(cur.type==='custom'&&cur.unitMode==='page');
+    if(k===0){
+      return {label:'입학 진단 TEST',detail:'수업 시작 전 기초 진단 · 진도 확인',a:0,fa:0,b:0,fb:0};
+    }
+    var s=Math.max(0,k-mode), e0=plan[s], e1=plan[k-1];
+    if(!e0||!e1) return {label:'-',detail:''};
+    var a=e0.a, fa=e0.fa, b=e1.b, fb=e1.fb, label, detail;
+    if(page){
+      var p1=Math.floor(a+fa)+1, p2=Math.max(p1,Math.floor(b+fb));
+      label='p.'+p1+'~'+p2+'쪽 누적 TEST';
+      detail='p.'+p1+'~'+p2+'쪽 · 최근 '+Math.min(k,mode)+'회차';
+    }else if(a===b){
+      label=(a+1)+'단원 확인 TEST';
+      detail=(units[a]?units[a].name:'')+' · 최근 '+Math.min(k,mode)+'회차 누적';
+    }else{
+      label=(a+1)+'~'+(b+1)+'단원 누적 TEST';
+      detail=(units[a]?units[a].name:'')+' ~ '+(units[b]?units[b].name:'');
+    }
+    return {label:label,detail:detail,a:a,fa:fa,b:b,fb:fb,from:s,to:k-1};
+  }
+  function genCurPlan(cur){
+    var units=curUnits(cur);
+    if(!units.length) return {ok:false,warn:'교재 목차를 찾지 못했습니다'};
+    var dates=curClassDates(cur);
+    if(!dates.length) return {ok:false,warn:'수업 요일·완강 기간에 수업 날짜가 없습니다'};
+    var r=buildPlanRange(cur,units,dates,0,0);
+    if(!r.plan.length) return {ok:false,warn:r.warn||'진도표를 만들 수 없습니다'};
+    r.plan.forEach(function(e,idx){ e.test=curTestLabel(cur,units,r.plan,idx); });
+    return {ok:true,plan:r.plan,count:dates.length,units:units.length};
+  }
+  function curMergeDone(oldPlan,newPlan){
+    if(!oldPlan||!oldPlan.length) return newPlan;
+    var byDate={};
+    oldPlan.forEach(function(e){ if(e&&e.date&&e.done) byDate[e.date]=e; });
+    newPlan.forEach(function(e){
+      var o=byDate[e.date];
+      if(o){ e.done=true; e.actual=o.actual||''; e.testResult=o.testResult||''; e.doneAt=o.doneAt||e.date; }
+    });
+    return newPlan;
+  }
+  function curDoneCount(plan){
+    var n=0; (plan||[]).forEach(function(e){ if(e&&e.done) n++; });
+    return n;
+  }
+  function curNext(cur){
+    var p=(cur&&cur.plan)||[];
+    for(var i=0;i<p.length;i++){ if(!p[i].done) return {entry:p[i],idx:i}; }
+    return null;
+  }
+  function curEntryByDate(cur,date){
+    var p=(cur&&cur.plan)||[];
+    for(var i=0;i<p.length;i++){ if(p[i].date===date) return {entry:p[i],idx:i}; }
+    return null;
+  }
+  function curRefHTML(st,date){
+    var cur=st&&st.cur;
+    if(!cur||!cur.plan||!cur.plan.length){
+      return '<div class="refbox" id="curRef"><div class="rb-h">📚 커리큘럼 미설정</div>'+
+        '<div class="rb-sub">[개인 커리큘럼·진도표]에서 교재와 완강 기간을 넣고 「스케줄 자동 생성」을 누르면 오늘 목표 진도와 누적 TEST 범위가 자동으로 표시됩니다.</div></div>';
+    }
+    var hit=curEntryByDate(cur,date), pick=hit||curNext(cur);
+    if(!pick) return '<div class="refbox" id="curRef"><div class="rb-h">✅ 전 계획 완료</div>'+
+      '<div class="rb-sub">'+esc(curShort(cur))+' · '+cur.plan.length+'회차를 모두 마쳤습니다.</div></div>';
+    var e=pick.entry, done=curDoneCount(cur.plan), tot=cur.plan.length;
+    var when=hit?'오늘 수업':'다음 수업 · '+curDateLabel(e.date);
+    return '<div class="refbox" id="curRef">'+
+      '<div class="rb-h">📅 '+esc(curShort(cur))+'<span class="chip'+(hit&&e.done?' sage':'')+'">'+(hit&&e.done?'오늘 기록 완료':esc(when))+'</span></div>'+
+      '<div class="rb-k">'+e.no+'회차 / '+tot+'회차 · 진행 '+done+'/'+tot+'</div>'+
+      '<div class="rb-k">목표 진도</div><div class="rb-v">'+esc(e.goal)+'</div>'+
+      '<div class="rb-k">누적 TEST 범위</div><div class="rb-v test">'+esc((e.test&&e.test.label)||'-')+'</div>'+
+      ((e.test&&e.test.detail)?'<div class="rb-sub">'+esc(e.test.detail)+'</div>':'')+
+      '</div>';
+  }
+
+  /* ---- 학생 커리큘럼 팝업(오늘 기록 + 개인 진도표) ---- */
+  var hub={day:'',block:'',student:'',tab:'cur',edit:-1,days:null};
+  function hubFootHTML(){
+    if(!hub.block||hub.tab==='cur'){
+      return '<button class="btn btn-ghost" data-action="close-modal">닫기</button>'+
+        '<button class="btn btn-ghost" data-action="cur-rebal">↻ 재조정</button>'+
+        '<button class="btn btn-primary" data-action="cur-gen">⚙ 자동 생성</button>';
+    }
+    return '<button class="btn btn-ghost" data-action="close-modal">닫기</button>'+
+      '<button class="btn btn-ghost" data-action="pg-report">리포트 미리보기</button>'+
+      '<button class="btn btn-primary" data-action="pg-save">저장</button>';
+  }
+  function renderHub(){
+    var st=stuById(hub.student);
+    if(!st){ closeModal(); return; }
+    var b=hub.block?schedFind(hub.day,hub.block):null;
+    if(!b) hub.tab='cur';
+    var tabs=b?'<div class="curtabs" role="tablist">'+
+        '<button data-action="hub-tab" data-tab="today" aria-selected="'+(hub.tab==='today'?'true':'false')+'">📝 오늘 진도 기록</button>'+
+        '<button data-action="hub-tab" data-tab="cur" aria-selected="'+(hub.tab==='cur'?'true':'false')+'">📚 개인 커리큘럼·진도표</button></div>':'';
+    var sub=b?(b.name+' · '+b.target+' · '+schedTime(b)):([st.school,st.grade,st.name].filter(Boolean).join(' '));
+    openModal({emoji:'📅',title:st.name+' 진도·커리큘럼',sub:sub,wide:true,kind:'progress',
+      body:tabs+(hub.tab==='cur'?hubCurHTML(st):hubTodayHTML(b,st)),footer:hubFootHTML()});
+  }
+  function hubTodayHTML(b,st){
+    var d=ymd(new Date());
+    var hit=st.cur?curEntryByDate(st.cur,d):null;
+    return curRefHTML(st,d)+
+      '<div class="grid2"><div><label class="f" for="pgDate">날짜</label><input type="date" id="pgDate" value="'+d+'" data-change="cur-ref"></div>'+
+      '<div><label class="f">대상</label><div class="pgwho">'+esc(b.name)+' · '+esc(st.name)+'</div></div></div>'+
+      '<input type="hidden" id="pgEntry" value="'+(hit?hit.idx:-1)+'">'+
+      '<label class="f">출결</label>'+pickRow('attend',['출석','지각','결석','보강'],'출석')+
+      '<label class="f">숙제검사</label>'+pickRow('hw',['A','B','C','D'],'')+
+      '<label class="f">수업태도</label>'+pickRow('att',['상','중','하'],'')+
+      '<label class="f">오늘 실제 진도</label><textarea id="pgPlan" rows="2" placeholder="예: 드로잉 03단원 12문항 · 이차함수 그래프 평행이동">'+esc(hit?hit.entry.goal:'')+'</textarea>'+
+      '<label class="f">오늘 본 TEST 결과</label><input type="text" id="pgTestRes" placeholder="예: 누적 TEST 8/10 · 80점">'+
+      '<label class="f">부여 숙제 (다음 시간)</label><textarea id="pgHwNext" rows="2" placeholder="예: 스케치 04단원 8문항"></textarea>'+
+      '<label class="f">단기목표</label><input type="text" id="pgGoal" placeholder="예: 이번 주 오답 0개">'+
+      '<label class="f">원장 메모</label><textarea id="pgMemo" rows="2" placeholder="예: 계산 실수가 반복됨 · 다음 시간 확인"></textarea>'+
+      '<div class="pghist-h">최근 기록</div><div id="pgHist">'+pgHistHTML(b.id,st.id)+'</div>';
+  }
+  function curSubjectOptions(type,curKey){
+    var out='';
+    ['중등','고등'].forEach(function(g){
+      var list=CUR_SUBJECTS.filter(function(b){
+        if(b.grp!==g) return false;
+        if(type==='outline'&&g==='중등'&&b.key.indexOf('중3')!==0) return false;
+        return true;
+      });
+      if(!list.length) return;
+      out+='<optgroup label="'+g+' 2022 개정">'+list.map(function(b){
+        return '<option value="'+b.key+'"'+(b.key===curKey?' selected':'')+'>'+b.key+' · '+b.units.length+'단원</option>';
+      }).join('')+'</optgroup>';
+    });
+    return out;
+  }
+  function bookSelectOptions(sel){
+    var out='<optgroup label="개념원리 2022 개정">'+CUR_SUBJECTS.map(function(b){
+      var v='concept|'+b.key;
+      return '<option value="'+v+'"'+(v===sel?' selected':'')+'>개념원리 '+b.key+'</option>';
+    }).join('')+'</optgroup>';
+    var oh='';
+    ['스케치','드로잉','크로키'].forEach(function(se){
+      CUR_SUBJECTS.filter(function(b){return b.grp==='고등'||b.key.indexOf('중3')===0}).forEach(function(b){
+        var v='outline|'+se+'|'+b.key;
+        oh+='<option value="'+v+'"'+(v===sel?' selected':'')+'>'+se+' '+b.key+'</option>';
+      });
+    });
+    out+='<optgroup label="윤곽수학">'+oh+'</optgroup>';
+    out+='<optgroup label="직접 입력"><option value="custom"'+(sel==='custom'?' selected':'')+'>직접 입력 (교재명·단원 수·쪽수)</option></optgroup>';
+    return out;
+  }
+  function hubCurHTML(st){
+    var cur=normalizeCur(st.cur||{});
+    var type=cur.type, days=cur.days||[1,3,5];
+    var plan=cur.plan||[], done=curDoneCount(plan), tot=plan.length;
+    var nx=curNext(cur), pct=tot?Math.round(done/tot*100):0;
+    var dayBtns=[1,2,3,4,5,6].map(function(d){
+      var on=days.indexOf(d)>=0;
+      return '<button class="daybtn'+(on?' on':'')+'" data-action="cur-day" data-d="'+d+'" aria-pressed="'+(on?'true':'false')+'">'+DAYS[d-1]+'</button>';
+    }).join('');
+    var levelOpts=CUR_LEVELS.map(function(l){return '<option'+(l===cur.level?' selected':'')+'>'+l+'</option>'}).join('');
+    var testOpts=[[2,'최근 2회차 누적'],[3,'최근 3회차 누적'],[99,'전체 누적']].map(function(o){
+      return '<option value="'+o[0]+'"'+(num(cur.testMode)===o[0]?' selected':'')+'>'+o[1]+'</option>';
+    }).join('');
+    var start=cur.start||st.started||'', end=cur.end||'';
+    var numVal=(cur.unitMode==='page')?(num(cur.pages)||100):(num(cur.count)||10);
+    return '<div class="curgrid">'+
+        '<div><label class="f" for="cBookType">교재 종류</label><select id="cBookType" data-change="cur-sync">'+
+          [['concept','개념원리'],['outline','윤곽수학'],['custom','직접 입력']].map(function(o){
+            return '<option value="'+o[0]+'"'+(type===o[0]?' selected':'')+'>'+o[1]+'</option>';
+          }).join('')+'</select></div>'+
+        '<div id="cSeriesWrap" style="display:'+(type==='outline'?'block':'none')+'"><label class="f" for="cSeries">시리즈</label>'+
+          '<select id="cSeries" data-change="cur-sync">'+['스케치','드로잉','크로키'].map(function(sn){
+            return '<option'+(sn===cur.series?' selected':'')+'>'+sn+'</option>';
+          }).join('')+'</select></div>'+
+      '</div>'+
+      '<div id="cSubjectWrap" style="display:'+(type==='custom'?'none':'block')+'"><label class="f" for="cSubject">과목</label>'+
+        '<select id="cSubject" data-change="cur-sync">'+curSubjectOptions(type,cur.subject)+'</select></div>'+
+      '<div id="cCustomWrap" style="display:'+(type==='custom'?'block':'none')+'">'+
+        '<label class="f" for="cCustom">교재 이름</label><input type="text" id="cCustom" value="'+esc(cur.custom||'')+'" placeholder="예: 개념원리 RPM · 쎈B">'+
+        '<div class="curgrid"><div><label class="f" for="cUnitMode">나누는 단위</label><select id="cUnitMode" data-change="cur-sync">'+
+          '<option value="unit"'+(cur.unitMode!=='page'?' selected':'')+'>단원 수</option>'+
+          '<option value="page"'+(cur.unitMode==='page'?' selected':'')+'>쪽수</option></select></div>'+
+        '<div><label class="f" for="cNum">개수</label><input type="number" id="cNum" min="1" max="400" value="'+numVal+'"></div></div></div>'+
+      '<div class="curgrid"><div><label class="f" for="cLevel">성적 레벨</label><select id="cLevel">'+levelOpts+'</select></div>'+
+        '<div><label class="f" for="cTestMode">누적 TEST 범위</label><select id="cTestMode">'+testOpts+'</select></div></div>'+
+      '<div class="curgrid"><div><label class="f" for="cStart">시작일</label><input type="date" id="cStart" value="'+esc(start)+'"></div>'+
+        '<div><label class="f" for="cEnd">목표 완강일</label><input type="date" id="cEnd" value="'+esc(end)+'"></div></div>'+
+      '<div class="curgrid"><div><label class="f" for="cWeeks">완강 기간 (주)</label><input type="number" id="cWeeks" min="1" max="52" value="'+(num(cur.weeks)||'')+'" placeholder="완강일 비우면 8주"></div>'+
+        '<div><label class="f">&nbsp;</label><button class="btn btn-ghost btn-block sm" data-action="cur-gen">⚙ 스케줄 자동 생성</button></div></div>'+
+      '<label class="f">수업 요일</label><div class="daypick">'+dayBtns+'<span class="curnote" style="margin:0">배정 반에서 자동, 직접 바꿀 수도 있습니다</span></div>'+
+      (tot?'<div class="sectitle" style="margin-top:14px"><b>진도표</b><span class="muted">'+esc(curShort(cur))+' · '+tot+'회차</span>'+
+        '<button class="mini-btn" data-action="cur-rebal">↻ 남은 일정 재조정</button></div>'+
+        '<div class="curstat"><b>'+done+' / '+tot+'회차</b><span>'+pct+'%</span>'+
+          (nx?'<span style="margin-left:auto">다음 · '+esc(nx.entry.goal)+'</span>':'')+'</div>'+
+        '<div class="curstat"><div class="cbar"><i style="width:'+pct+'%"></i></div></div>'+planRowsHTML(cur)
+        :'<div class="empty-mini" style="margin-top:12px">아직 진도표가 없습니다 · 교재와 기간을 넣고 「스케줄 자동 생성」을 누르세요</div>');
+  }
+  function curRowHTML(cur,e,i,nextIdx){
+    if(hub.edit===i){
+      return '<div class="prow edit"><div class="pn">'+e.no+'회차 · '+curDateLabel(e.date)+'</div>'+
+        '<div class="pedit"><input type="date" id="preDate" value="'+esc(e.date)+'">'+
+          '<input type="text" id="preGoal" value="'+esc(e.goal)+'" placeholder="목표 진도">'+
+          '<input type="text" id="preTest" value="'+esc((e.test&&e.test.label)||'')+'" placeholder="누적 TEST 범위">'+
+          '<div class="pacts"><button class="btn btn-primary sm" data-action="cur-row-save">저장</button>'+
+          '<button class="btn btn-ghost sm" data-action="cur-row-cancel">취소</button></div></div></div>';
+    }
+    return '<div class="prow'+(e.done?' done':'')+(i===nextIdx?' next':'')+'">'+
+      '<span class="pn"><input type="checkbox" data-action="cur-row-done" data-i="'+i+'"'+(e.done?' checked':'')+' aria-label="'+e.no+'회차 완료"><i>'+e.no+'</i></span>'+
+      '<span class="pd">'+curDateLabel(e.date)+'</span>'+
+      '<span class="pg">'+esc(e.goal)+'</span>'+
+      '<span class="pt" title="'+esc((e.test&&e.test.detail)||'')+'">'+esc((e.test&&e.test.label)||'-')+'</span>'+
+      '<button class="px" data-action="cur-row-edit" data-i="'+i+'" title="이 회차 수정">✎</button></div>';
+  }
+  function planRowsHTML(cur){
+    var plan=cur.plan||[], nx=curNext(cur), nextIdx=nx?nx.idx:-1;
+    return '<div class="phead"><span>회차</span><span>날짜</span><span>목표 진도</span><span>누적 TEST 범위</span><span></span></div>'+
+      '<div class="plan">'+plan.map(function(e,i){return curRowHTML(cur,e,i,nextIdx)}).join('')+'</div>'+
+      '<p class="curnote">✎로 회차·날짜·목표 진도·TEST 범위를 직접 고칠 수 있습니다. 수업 후 체크하면 진행률과 다음 목표가 바뀝니다.</p>';
+  }
+  function readCurForm(st){
+    var cur=normalizeCur(st.cur||{})||{type:'concept',subject:'공통수학1',level:'중',testMode:2,days:[1,3,5],plan:[]};
+    var type=val('cBookType')||cur.type||'concept';
+    cur.type=type;
+    if(type==='outline') cur.series=val('cSeries')||cur.series||'스케치';
+    cur.subject=val('cSubject')||cur.subject||'공통수학1';
+    if(type==='custom'){
+      cur.custom=(val('cCustom')||'').trim()||cur.custom||'직접 입력';
+      cur.unitMode=(val('cUnitMode')==='page')?'page':'unit';
+      var nn=Math.max(1,Math.min(400,num(val('cNum'))||10));
+      if(cur.unitMode==='page') cur.pages=nn; else cur.count=nn;
+    }
+    cur.level=val('cLevel')||cur.level||'중';
+    cur.testMode=num(val('cTestMode'))||cur.testMode||2;
+    cur.start=val('cStart')||cur.start||st.started||'';
+    cur.end=val('cEnd')||'';
+    cur.weeks=num(val('cWeeks'))||0;
+    if(hub.days&&hub.days.length) cur.days=hub.days.slice();
+    st.cur=cur;
+    return cur;
+  }
+  function syncCurForm(){
+    var type=val('cBookType')||'concept';
+    var sel=$('cSubject'), sw=$('cSubjectWrap'), cw=$('cCustomWrap'), sew=$('cSeriesWrap');
+    if(type==='custom'){
+      if(sw) sw.style.display='none'; if(cw) cw.style.display='block';
+    }else{
+      if(sw) sw.style.display='block'; if(cw) cw.style.display='none';
+      if(sel){
+        var old=sel.value, has=false;
+        sel.innerHTML=curSubjectOptions(type,old);
+        for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===old) has=true; }
+        if(!has&&sel.options.length) sel.selectedIndex=0;
+      }
+    }
+    if(sew) sew.style.display=(type==='outline')?'block':'none';
+  }
+  function applyStudentCur(st,o){
+    var cur=normalizeCur(st.cur||null);
+    if(!cur){
+      cur={type:'concept',series:'스케치',subject:'공통수학1',level:'중',testMode:2,days:[1,3,5],
+        start:'',end:'',unitMode:'unit',plan:[]};
+    }
+    var before=curSignature(cur);
+    var p=String(o.bookSel||'').split('|');
+    if(p[0]==='outline'){ cur.type='outline'; cur.series=p[1]||'스케치'; cur.subject=p[2]||'공통수학1'; }
+    else if(p[0]==='custom'){ cur.type='custom'; cur.custom=cur.custom||'직접 입력'; cur.count=num(cur.count)||10; cur.unitMode=cur.unitMode||'unit'; }
+    else { cur.type='concept'; cur.subject=p[1]||'공통수학1'; }
+    if(o.level) cur.level=o.level;
+    if(o.daysSel&&o.daysSel.length) cur.days=o.daysSel.map(Number);
+    if(o.start) cur.start=o.start;
+    if(!cur.start) cur.start=st.started||ymd(new Date());
+    cur.end=o.end||'';
+    st.cur=cur;
+    if(!cur.plan||!cur.plan.length||curSignature(cur)!==before){
+      var oldP=(cur.plan||[]).slice();
+      var r=genCurPlan(cur);
+      if(r.ok){ cur.plan=curMergeDone(oldP,r.plan); cur.generatedAt=Date.now(); cur.version=CUR_VERSION; return {ok:true,count:r.count}; }
+      return {ok:false,warn:r.warn};
+    }
+    return {ok:true,count:cur.plan.length,kept:true};
+  }
+  function curDetailHTML(s){
+    var cur=s.cur;
+    if(!cur||!cur.plan||!cur.plan.length){
+      return '<div class="curstat"><b>커리큘럼</b><span>아직 설정하지 않았습니다</span>'+
+        '<button class="mini-btn" data-action="cur-open" data-student="'+s.id+'" style="margin-left:auto">＋ 만들기</button></div>';
+    }
+    var done=curDoneCount(cur.plan), tot=cur.plan.length, pct=tot?Math.round(done/tot*100):0, nx=curNext(cur);
+    return '<div class="curstat"><b>'+esc(curShort(cur))+'</b><span>'+done+'/'+tot+'회차 · '+pct+'%</span>'+
+        '<button class="mini-btn" data-action="cur-open" data-student="'+s.id+'" style="margin-left:auto">진도표</button></div>'+
+      '<div class="curstat"><div class="cbar"><i style="width:'+pct+'%"></i></div></div>'+
+      (nx?'<div class="curcard" style="box-shadow:none;margin:0 0 8px;cursor:default"><div class="cgoal">다음 · '+esc(nx.entry.goal)+'</div>'+
+        '<div class="ctest">TEST · '+esc((nx.entry.test&&nx.entry.test.label)||'-')+'</div></div>'
+        :'<div class="curnote">모든 회차를 마쳤습니다</div>');
+  }
+  function renderCurList(){
+    var el=$('curList'); if(!el) return;
+    var sts=(state.students||[]).slice().sort(function(a,b){
+      var ca=(a.cur&&a.cur.plan&&a.cur.plan.length)?0:1, cb=(b.cur&&b.cur.plan&&b.cur.plan.length)?0:1;
+      if(ca!==cb) return ca-cb;
+      return String(a.name||'').localeCompare(String(b.name||''));
+    });
+    if(!sts.length){ el.innerHTML='<div class="empty-mini">학생관리 탭에서 학생을 먼저 추가하세요</div>'; return; }
+    el.innerHTML=sts.map(function(s){
+      var cur=s.cur, has=cur&&cur.plan&&cur.plan.length;
+      if(!has){
+        return '<button class="curcard empty" data-action="cur-open" data-student="'+s.id+'">'+
+          '<div class="cn">'+esc(s.name)+' <small>'+esc([s.school,s.grade].filter(Boolean).join(' '))+'</small></div>'+
+          '<div class="cb" style="color:#A0907E">커리큘럼 미설정</div>'+
+          '<div class="cp">눌러서 교재·완강 기간 설정 → 진도표 자동 생성</div></button>';
+      }
+      var done=curDoneCount(cur.plan), tot=cur.plan.length, pct=tot?Math.round(done/tot*100):0, nx=curNext(cur);
+      return '<button class="curcard" data-action="cur-open" data-student="'+s.id+'">'+
+        '<div class="cn">'+esc(s.name)+' <small>'+esc([s.school,s.grade].filter(Boolean).join(' '))+'</small></div>'+
+        '<div class="cb">'+esc(curShort(cur))+' · '+tot+'회차</div>'+
+        '<div class="cbar"><i style="width:'+pct+'%"></i></div>'+
+        '<div class="cp">'+done+'/'+tot+'회차 · '+pct+'%</div>'+
+        (nx?'<div class="cgoal">다음 · '+esc(nx.entry.goal)+'</div><div class="ctest">TEST · '+esc((nx.entry.test&&nx.entry.test.label)||'-')+'</div>'
+            :'<div class="ctest">전 회차 완료 ✓</div>')+
+        '</button>';
+    }).join('');
   }
 
   /* ---------------- 렌더 ---------------- */
@@ -2682,6 +3361,12 @@
       '<label class="f">메모</label><textarea id="fMemo" rows="2" placeholder="준비물 · 결석 규칙 등">'+(l?esc(l.memo||''):'')+'</textarea>';
   }
   function studentFormHTML(s){
+    var cur=s?normalizeCur(s.cur||null):null;
+    var lv=cur?cur.level:'중';
+    var days=(cur&&cur.days&&cur.days.length)?cur.days:[1,3,5];
+    var dj=days.join(',');
+    var dayVal=(dj==='1,3,5')?'1,3,5':(dj==='2,4,6'?'2,4,6':(dj==='6'?'6':''));
+    var bookVal=!cur?'concept|공통수학1':(cur.type==='outline'?('outline|'+(cur.series||'스케치')+'|'+(cur.subject||'공통수학1')):(cur.type==='custom'?'custom':('concept|'+(cur.subject||'공통수학1'))));
     return '<div class="grid2"><div><label class="f">이름</label><input type="text" id="fSName" placeholder="예: 김도윤" value="'+(s?esc(s.name):'')+'"></div>'+
       '<div><label class="f">학교</label><input type="text" id="fSSchool" placeholder="예: 평촌중" value="'+(s?esc(s.school):'')+'"></div></div>'+
       '<div class="grid2"><div><label class="f">학년</label><input type="text" id="fSGrade" placeholder="예: 중2" value="'+(s?esc(s.grade):'')+'"></div>'+
@@ -2689,7 +3374,20 @@
       '<label class="f">현재 교재 단계</label><input type="text" id="fSTrack" placeholder="예: 스케치+드로잉" value="'+(s?esc(s.track):'')+'">'+
       '<p class="muted" style="margin-top:6px;font-size:11px">스케치+드로잉 · 컬러링 Vol.1+2 · 크로키+포인팅</p>'+
       '<div class="grid2"><div><label class="f">현재 등급</label><input type="text" id="fSCur" placeholder="예: 4등급" value="'+(s?esc(s.current):'')+'"></div>'+
-      '<div><label class="f">목표 등급</label><input type="text" id="fSTar" placeholder="예: 2등급" value="'+(s?esc(s.target):'')+'"></div></div>';
+      '<div><label class="f">목표 등급</label><input type="text" id="fSTar" placeholder="예: 2등급" value="'+(s?esc(s.target):'')+'"></div></div>'+
+      '<div style="border-top:1px dashed rgba(139,94,60,.22);margin:13px 0 2px"></div>'+
+      '<label class="f">커리큘럼 · 성적 레벨 / 수업 요일</label>'+
+      '<div class="grid2"><div><select id="fSLevel" aria-label="성적 레벨">'+CUR_LEVELS.map(function(x){return '<option'+(x===lv?' selected':'')+'>'+x+'</option>'}).join('')+'</select></div>'+
+      '<div><select id="fSDays" aria-label="수업 요일">'+
+        '<option value="1,3,5"'+(dayVal==='1,3,5'?' selected':'')+'>월수금반</option>'+
+        '<option value="2,4,6"'+(dayVal==='2,4,6'?' selected':'')+'>화목토반</option>'+
+        '<option value="6"'+(dayVal==='6'?' selected':'')+'>토요일반</option>'+
+        '<option value=""'+(dayVal===''?' selected':'')+'>요일 직접 선택(진도표)</option></select></div></div>'+
+      '<label class="f" for="fSBook">교재 (2022 개정 개념원리 · 윤곽수학 · 직접 입력)</label>'+
+      '<select id="fSBook">'+bookSelectOptions(bookVal)+'</select>'+
+      '<div class="grid2"><div><label class="f">완강 시작일</label><input type="date" id="fSCurStart" value="'+esc(cur&&cur.start?cur.start:(s&&s.started?s.started:''))+'"></div>'+
+      '<div><label class="f">목표 완강일</label><input type="date" id="fSCurEnd" value="'+esc(cur&&cur.end?cur.end:'')+'"></div></div>'+
+      '<p class="muted" style="margin-top:6px;font-size:11px">저장하면 이 조건으로 회차별 목표 진도와 누적 TEST 범위를 자동으로 만듭니다 · 세부 조정은 「시간표·진도」에서 학생 이름을 누르세요.</p>';
   }
   function todoFormHTML(t){
     return '<label class="f">할 일</label><input type="text" id="fTTitle" placeholder="예: 학원배상책임보험 증권 제출" value="'+(t?esc(t.title):'')+'">'+
@@ -2729,6 +3427,88 @@
     /* ---- 시간표·진도 ---- */
     if(a==='sched-sec'){ setSchedSec(el.dataset.sec); save(); return; }
     if(a==='sched-full'){ toggleFull(); return; }
+    if(a==='hub-tab'){
+      if(hub.tab==='cur'){ var hst0=stuById(hub.student); if(hst0) readCurForm(hst0); }
+      hub.tab=el.dataset.tab; hub.edit=-1;
+      var hst1=stuById(hub.student);
+      if(hub.tab==='cur'&&hst1&&hst1.cur&&hst1.cur.days) hub.days=hst1.cur.days.slice();
+      save(); renderHub(); return;
+    }
+    if(a==='cur-open'){
+      var ost=stuById(el.dataset.student); if(!ost) return;
+      pg={day:'',block:'',student:ost.id,attend:'출석',hw:'',att:''};
+      hub={day:'',block:'',student:ost.id,tab:'cur',edit:-1,
+        days:(ost.cur&&ost.cur.days)?ost.cur.days.slice():[1,3,5]};
+      renderHub(); return;
+    }
+    if(a==='cur-day'){
+      var dn=Number(el.dataset.d), arr=hub.days||[1,3,5], at=arr.indexOf(dn);
+      if(at>=0){ if(arr.length<=1){ toast('수업 요일은 하나 이상 남겨 주세요'); return; } arr.splice(at,1); }
+      else arr.push(dn);
+      arr.sort(function(x,y){return x-y});
+      hub.days=arr;
+      el.classList.toggle('on',at<0);
+      el.setAttribute('aria-pressed',at<0?'true':'false');
+      return;
+    }
+    if(a==='cur-gen'){
+      var cst=stuById(hub.student); if(!cst) return;
+      var ccur=readCurForm(cst);
+      var oldPlan=(ccur.plan||[]).slice();
+      var gr=genCurPlan(ccur);
+      if(!gr.ok){ toast(gr.warn||'진도표를 만들지 못했습니다'); return; }
+      ccur.plan=curMergeDone(oldPlan,gr.plan); ccur.generatedAt=Date.now(); ccur.version=CUR_VERSION;
+      save(); renderSchedule(); renderStudents(); renderHub();
+      toast(gr.count+'회차 진도표를 만들었습니다 · '+gr.units+'단원');
+      return;
+    }
+    if(a==='cur-rebal'){
+      var rst=stuById(hub.student); if(!rst) return;
+      var rcur=normalizeCur(rst.cur||{});
+      if(!rcur.plan||!rcur.plan.length){ toast('먼저 스케줄을 자동 생성해 주세요'); return; }
+      var runs=curUnits(rcur), rdates=curClassDates(rcur);
+      var lastDone=-1;
+      for(var li=0;li<rcur.plan.length;li++){ if(rcur.plan[li].done) lastDone=li; }
+      var startPos=0, fromDate=ymd(today0());
+      if(lastDone>=0){
+        startPos=Number(rcur.plan[lastDone].b||0)+Number(rcur.plan[lastDone].fb||0);
+        fromDate=rcur.plan[lastDone].date;
+      }
+      var todayS=ymd(today0());
+      var rem=rdates.filter(function(d){ return d>fromDate && d>=todayS; });
+      if(!rem.length){ toast('남은 수업 날짜가 없습니다 · 목표 완강일을 늘려 주세요'); return; }
+      var rr=buildPlanRange(rcur,runs,rem,startPos,lastDone+1);
+      if(!rr.plan.length){ toast(rr.warn||'재조정할 진도가 없습니다'); return; }
+      var keep=rcur.plan.slice(0,lastDone+1);
+      rcur.plan=keep.concat(rr.plan);
+      rcur.plan.forEach(function(e,k){ if(k>lastDone) e.test=curTestLabel(rcur,runs,rcur.plan,k); });
+      save(); renderSchedule(); renderStudents(); renderHub();
+      toast('남은 '+rem.length+'회차에 맞춰 다시 배분했습니다');
+      return;
+    }
+    if(a==='cur-row-done'){
+      var dst=stuById(hub.student); if(!dst||!dst.cur||!dst.cur.plan) return;
+      var de=dst.cur.plan[Number(el.dataset.i)]; if(!de) return;
+      de.done=!!el.checked;
+      if(de.done&&!de.doneAt) de.doneAt=ymd(new Date());
+      save(); renderSchedule(); renderStudents(); renderHub();
+      return;
+    }
+    if(a==='cur-row-edit'){ hub.edit=Number(el.dataset.i); renderHub(); return; }
+    if(a==='cur-row-cancel'){ hub.edit=-1; renderHub(); return; }
+    if(a==='cur-row-save'){
+      var sst=stuById(hub.student);
+      if(!sst||!sst.cur||!sst.cur.plan) return;
+      var se=sst.cur.plan[hub.edit]; if(!se) return;
+      se.date=val('preDate')||se.date;
+      se.goal=(val('preGoal')||'').trim()||se.goal;
+      var tl=(val('preTest')||'').trim();
+      se.test=se.test||{};
+      if(tl) se.test.label=tl;
+      hub.edit=-1; save(); renderSchedule(); renderStudents(); renderHub();
+      toast('이 회차를 고쳤습니다');
+      return;
+    }
     if(a==='sched-record'){ openProgress(el.dataset.day,el.dataset.block,''); return; }
     if(a==='sched-student'){ openProgress(el.dataset.day,el.dataset.block,el.dataset.student); return; }
     if(a==='sched-students'){ openStudentPicker(el.dataset.day,el.dataset.block); return; }
@@ -2782,8 +3562,20 @@
     }
     if(a==='pg-save'){
       var nrec=recordFromForm(); if(!nrec) return;
-      state.progress.unshift(nrec); save(); renderSchedule();
-      var hh=$('pgHist'); if(hh) hh.innerHTML=pgHistHTML(pg.block,pg.student);
+      state.progress.unshift(nrec);
+      if(nrec.studentId&&nrec.entryIdx>=0){
+        var stS=stuById(nrec.studentId);
+        var plS=(stS&&stS.cur&&stS.cur.plan)?stS.cur.plan:[];
+        var eS=plS[nrec.entryIdx];
+        if(eS&&eS.date===nrec.date){
+          eS.done=true; eS.actual=nrec.plan||''; eS.testResult=nrec.testResult||''; eS.doneAt=nrec.date;
+        }
+      }
+      save(); renderSchedule(); renderStudents();
+      if(hub.student){ renderHub(); }
+      else{
+        var hh=$('pgHist'); if(hh) hh.innerHTML=pgHistHTML(pg.block,pg.student);
+      }
       toast('진도 기록을 저장했습니다');
       return;
     }
@@ -3111,16 +3903,23 @@
       if(!nm){toast('이름을 적어 주세요');return;}
       var sobj={name:nm,school:(val('fSSchool')||'').trim(),grade:(val('fSGrade')||'').trim(),
         started:val('fSStarted')||ymd(new Date()),track:(val('fSTrack')||'').trim(),
-        current:(val('fSCur')||'').trim(),target:(val('fSTar')||'').trim()};
+        current:(val('fSCur')||'').trim(),target:(val('fSTar')||'').trim(),
+        level:(val('fSLevel')||'').trim()};
+      var bookSel=val('fSBook')||'concept|공통수학1';
+      var daysRaw=val('fSDays');
+      var daysSel=daysRaw?daysRaw.split(',').map(Number):null;
+      var cOpt={bookSel:bookSel,daysSel:daysSel,start:(val('fSCurStart')||''),end:(val('fSCurEnd')||''),level:sobj.level};
+      var cres=null;
       if(id){
         var ss=state.students.filter(function(x){return x.id===id})[0];
-        if(ss) Object.assign(ss,sobj);
-        toast('학생 정보를 저장했어요');
+        if(ss){ Object.assign(ss,sobj); cres=applyStudentCur(ss,cOpt); }
+        toast('학생 정보를 저장했어요'+(cres&&cres.ok&&!cres.kept?' · 진도표 '+cres.count+'회차 생성':''));
       }else{
         sobj.id=uid(); sobj.memos=[]; state.students.push(sobj); state.ui.student=sobj.id;
-        toast('학생을 추가했어요');
+        cres=applyStudentCur(sobj,cOpt);
+        toast('학생을 추가했어요'+(cres&&cres.ok?' · 진도표 '+cres.count+'회차 생성':''));
       }
-      save(); closeModal(); renderStudents(); fillReportStudents(); renderMap(); updatePreview(); renderMoney();
+      save(); closeModal(); renderStudents(); renderSchedule(); fillReportStudents(); renderMap(); updatePreview(); renderMoney();
       return;
     }
     if(a==='del-student'){
@@ -3218,6 +4017,17 @@
     var el=e.target.closest('[data-change]');
     if(el){
       var k=el.dataset.change, id=el.dataset.id;
+      if(k==='cur-sync'){ syncCurForm(); return; }
+      if(k==='cur-ref'){
+        var rst2=stuById(hub.student);
+        var hit2=(rst2&&rst2.cur)?curEntryByDate(rst2.cur,el.value):null;
+        var refEl=$('curRef');
+        if(refEl) refEl.outerHTML=curRefHTML(rst2,el.value);
+        var hid=$('pgEntry'); if(hid) hid.value=hit2?hit2.idx:-1;
+        var planEl=$('pgPlan');
+        if(planEl&&!planEl.value&&hit2&&hit2.entry.goal) planEl.value=hit2.entry.goal;
+        return;
+      }
       if(k==='money-month'){
         var mv=el.value||ymd(new Date()).slice(0,7);
         state.ui.month=mv; renderMoney(); save(); return;
@@ -3278,6 +4088,7 @@
           mig:o.mig,mig2:'v2-tabs-1',migC:o.migC
         };
         if(state.migC!=='color-vol2-1'){ migrateColorVolumes(state); state.migC='color-vol2-1'; }
+        (state.students||[]).forEach(function(sp){ if(sp.cur) normalizeCur(sp.cur); });
         save(); renderAll(); goTab(state.ui.tab||'work'); toast('백업을 불러왔어요');
       }catch(err){ toast('불러올 수 없는 파일이에요 (JSON 백업 파일인지 확인해 주세요)'); }
     };

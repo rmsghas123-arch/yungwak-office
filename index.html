@@ -2937,15 +2937,16 @@
     var s=Math.max(0,k-mode), e0=plan[s], e1=plan[k-1];
     if(!e0||!e1) return {label:'-',detail:''};
     var a=e0.a, fa=e0.fa, b=e1.b, fb=e1.fb, label, detail;
+    var single=(k-1-s)<1;   /* 이번 TEST가 직전 한 회차만 되짚는지 */
     if(page){
       var p1=Math.floor(a+fa)+1, p2=Math.max(p1,Math.floor(b+fb));
-      label='p.'+p1+'~'+p2+'쪽 누적 TEST';
+      label='p.'+p1+'~'+p2+'쪽 '+(single?'확인':'누적')+' TEST';
       detail='p.'+p1+'~'+p2+'쪽 · 최근 '+Math.min(k,mode)+'회차';
     }else if(a===b){
       label=(a+1)+'단원 확인 TEST';
       detail=(units[a]?units[a].name:'')+' · 최근 '+Math.min(k,mode)+'회차 누적';
     }else{
-      label=(a+1)+'~'+(b+1)+'단원 누적 TEST';
+      label=(a+1)+'~'+(b+1)+'단원 '+(single?'확인':'누적')+' TEST';
       detail=(units[a]?units[a].name:'')+' ~ '+(units[b]?units[b].name:'');
     }
     return {label:label,detail:detail,a:a,fa:fa,b:b,fb:fb,from:s,to:k-1};

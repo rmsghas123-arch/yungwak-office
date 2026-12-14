@@ -1166,6 +1166,48 @@
     o.books=sorted;
     return changed;
   }
+  /* ---- 확률과 통계·미적분Ⅱ·기하의 「스케치」·「드로잉」 (2026-12-15) ----
+     기본 교재 목록에서 그 6건만 뽑아 쓴다 — 상태·메모 문구가 한곳에서만 관리된다. */
+  function subjectBookSeeds(){
+    return defaultBooks().filter(function(b){ return /^bk_(ps|mi2|ge)_[sd]$/.test(String(b&&b.id)); });
+  }
+  /* 빠진 「스케치」·「드로잉」만 과목 묶음의 앞자리에 끼워 넣는다
+     — 이미 같은 과목·제목의 권이 있으면 사용자가 고친 상태·메모를 두고 손대지 않는다 */
+  function ensureSubjectBooks(books){
+    var changed=false;
+    if(!Array.isArray(books)) return changed;
+    var seeds=subjectBookSeeds();
+    for(var s=0;s<seeds.length;s++){
+      var seed=seeds[s], sub=canonSubject(seed.subject), has=false;
+      for(var i=0;i<books.length;i++){
+        var b=books[i]; if(!b) continue;
+        if(canonSubject(b.subject)!==sub) continue;
+        if(String(b.title||'').replace(/\s+/g,'')===seed.title) has=true;
+      }
+      if(has) continue;
+      var bk={id:seed.id,subject:sub,title:seed.title,status:seed.status,note:seed.note};
+      var taken=false;
+      for(var j=0;j<books.length;j++){ if(books[j]&&books[j].id===bk.id) taken=true; }
+      if(taken) bk.id=uid();
+      var first=-1, sketchAt=-1, before=-1;
+      for(var k=0;k<books.length;k++){
+        var bb=books[k]; if(!bb) continue;
+        var cs=canonSubject(bb.subject);
+        if(cs===sub){
+          if(first<0) first=k;
+          if(String(bb.title||'').replace(/\s+/g,'')==='스케치') sketchAt=k;
+        }else if((cs==='중3-1'||cs==='중3-2'||cs==='포인팅')&&before<0) before=k;
+      }
+      var at;
+      if(seed.title==='드로잉'&&sketchAt>=0) at=sketchAt+1;
+      else if(first>=0) at=first;
+      else if(before>=0) at=before;
+      else at=books.length;
+      books.splice(at,0,bk);
+      changed=true;
+    }
+    return changed;
+  }
   function defaultBooks(){
     return [
       {id:'bk_cm1_s',subject:'공통수학1',title:'스케치',status:'완간',note:'93쪽 · 기본 개념서'},
@@ -1184,10 +1226,16 @@
       {id:'bk_mi1_d',subject:'미적분Ⅰ',title:'드로잉',status:'완간',note:'141쪽 · 해설 114쪽 · 64 THEME 768문항'},
       {id:'bk_mi1_c',subject:'미적분Ⅰ',title:'컬러링 Vol.1',status:'기획',note:'고쟁이 Step 2 후반~일품급 예정'},
       {id:'bk_mi1_c2',subject:'미적분Ⅰ',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
+      {id:'bk_ps_s',subject:'확률과 통계',title:'스케치',status:'제작중',note:'집필 중 · Part A·B 동시 제작 (12/15 착수)'},
+      {id:'bk_ps_d',subject:'확률과 통계',title:'드로잉',status:'완간',note:'120쪽 · 720문항 · 해설 75쪽'},
       {id:'bk_ps_c1',subject:'확률과 통계',title:'컬러링 Vol.1',status:'기획',note:'1권 예정 · 미착수'},
       {id:'bk_ps_c2',subject:'확률과 통계',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
+      {id:'bk_mi2_s',subject:'미적분Ⅱ',title:'스케치',status:'기획',note:'예정 · 미착수'},
+      {id:'bk_mi2_d',subject:'미적분Ⅱ',title:'드로잉',status:'완간',note:'120쪽 · 720문항 · 해설 81쪽'},
       {id:'bk_mi2_c1',subject:'미적분Ⅱ',title:'컬러링 Vol.1',status:'기획',note:'1권 예정 · 미착수'},
       {id:'bk_mi2_c2',subject:'미적분Ⅱ',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
+      {id:'bk_ge_s',subject:'기하',title:'스케치',status:'기획',note:'예정 · 미착수'},
+      {id:'bk_ge_d',subject:'기하',title:'드로잉',status:'완간',note:'120쪽 · 720문항 · 해설 77쪽'},
       {id:'bk_ge_c1',subject:'기하',title:'컬러링 Vol.1',status:'기획',note:'1권 예정 · 미착수'},
       {id:'bk_ge_c2',subject:'기하',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
       {id:'bk_m31_s',subject:'중3-1',title:'스케치',status:'완간',note:'97쪽 · 해설 36쪽'},
@@ -1263,7 +1311,7 @@
       books:defaultBooks(), promos:defaultPromos(),
       ui:{tab:'work',day:null,grade:'all',student:null,todoFilter:'all',taskFilter:'all',stuSec:'tt',stage:'all',bookFilter:'all',openSec:'prep',month:null,schedSec:'weekday'},
       schedule:defaultSchedule(), progress:[], sibajeom:{done:14,total:43},
-      migC:'color-vol2-1'
+      migC:'color-vol2-1', mig1215:'books-1215-1'
     };
   }
 
@@ -1475,6 +1523,15 @@
             if(sbk.id==='t1209_2'&&sbk.note===oldSib) sbk.note=newSib;
           }
           o.mig1211='sibajeom-1211-1'; dirty=true;
+        }
+      }catch(e){}
+
+      /* 12/15 확률과 통계·미적분Ⅱ·기하의 「스케치」·「드로잉」을 한 번만 채운다
+         (이미 있는 권의 상태·메모와 다른 과목 기록은 그대로 둔다) */
+      try{
+        if(o.mig1215!=='books-1215-1'){
+          if(ensureSubjectBooks(o.books)) o.books=sortBooksBySubject(o.books);
+          o.mig1215='books-1215-1'; dirty=true;
         }
       }catch(e){}
 
@@ -2760,16 +2817,16 @@
       ['Ⅱ. 미분','미분계수와 도함수'],['Ⅱ. 미분','접선의 방정식과 평균값 정리'],['Ⅱ. 미분','함수의 극대·극소와 그래프'],
       ['Ⅱ. 미분','도함수의 활용'],
       ['Ⅲ. 적분','부정적분'],['Ⅲ. 적분','정적분'],['Ⅲ. 적분','정적분으로 정의된 함수'],['Ⅲ. 적분','정적분의 활용']]},
-    {key:'미적분Ⅱ',grp:'고등',units:[
-      ['Ⅰ. 수열의 극한','수열의 극한'],['Ⅰ. 수열의 극한','급수'],
-      ['Ⅱ. 미분법','지수함수와 로그함수의 미분'],['Ⅱ. 미분법','삼각함수의 미분'],['Ⅱ. 미분법','여러 가지 미분법'],
-      ['Ⅱ. 미분법','도함수의 활용(1)'],['Ⅱ. 미분법','도함수의 활용(2)'],
-      ['Ⅲ. 적분법','여러 가지 함수의 적분'],['Ⅲ. 적분법','치환적분법과 부분적분법'],['Ⅲ. 적분법','정적분의 활용']]},
     {key:'확률과 통계',grp:'고등',units:[
       ['Ⅰ. 경우의 수','여러 가지 순열'],['Ⅰ. 경우의 수','중복조합과 이항정리'],
       ['Ⅱ. 확률','확률의 뜻과 활용'],['Ⅱ. 확률','조건부확률'],['Ⅱ. 확률','사건의 독립과 종속'],
       ['Ⅲ. 통계','이산확률변수의 확률분포'],['Ⅲ. 통계','이항분포'],['Ⅲ. 통계','연속확률변수와 정규분포'],
       ['Ⅲ. 통계','표본평균과 모평균의 추정'],['Ⅲ. 통계','표본비율과 모비율의 추정']]},
+    {key:'미적분Ⅱ',grp:'고등',units:[
+      ['Ⅰ. 수열의 극한','수열의 극한'],['Ⅰ. 수열의 극한','급수'],
+      ['Ⅱ. 미분법','지수함수와 로그함수의 미분'],['Ⅱ. 미분법','삼각함수의 미분'],['Ⅱ. 미분법','여러 가지 미분법'],
+      ['Ⅱ. 미분법','도함수의 활용(1)'],['Ⅱ. 미분법','도함수의 활용(2)'],
+      ['Ⅲ. 적분법','여러 가지 함수의 적분'],['Ⅲ. 적분법','치환적분법과 부분적분법'],['Ⅲ. 적분법','정적분의 활용']]},
     {key:'기하',grp:'고등',units:[
       ['Ⅰ. 이차곡선','포물선'],['Ⅰ. 이차곡선','타원'],['Ⅰ. 이차곡선','쌍곡선'],['Ⅰ. 이차곡선','이차곡선과 직선'],
       ['Ⅱ. 공간도형과 공간좌표','공간도형의 위치 관계와 삼수선의 정리'],['Ⅱ. 공간도형과 공간좌표','이면각과 정사영'],
@@ -4085,10 +4142,11 @@
           promos:Array.isArray(o.promos)&&o.promos.length?o.promos:defaultPromos(),
           ui:Object.assign({tab:'work',day:null,grade:'all',student:null,todoFilter:'all',taskFilter:'all',stuSec:'tt',stage:'all',bookFilter:'all',openSec:'prep',month:null,schedSec:'weekday'},o.ui||{}),
           schedule:o.schedule, progress:Array.isArray(o.progress)?o.progress:[],
-          sibajeom:o.sibajeom, mig1211:o.mig1211,
+          sibajeom:o.sibajeom, mig1211:o.mig1211, mig1215:o.mig1215,
           mig:o.mig,mig2:'v2-tabs-1',migC:o.migC
         };
         if(state.migC!=='color-vol2-1'){ migrateColorVolumes(state); state.migC='color-vol2-1'; }
+        if(state.mig1215!=='books-1215-1'){ if(ensureSubjectBooks(state.books)) state.books=sortBooksBySubject(state.books); state.mig1215='books-1215-1'; }
         (state.students||[]).forEach(function(sp){ if(sp.cur) normalizeCur(sp.cur); });
         save(); renderAll(); goTab(state.ui.tab||'work'); toast('백업을 불러왔어요');
       }catch(err){ toast('불러올 수 없는 파일이에요 (JSON 백업 파일인지 확인해 주세요)'); }

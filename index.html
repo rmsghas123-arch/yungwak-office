@@ -1072,6 +1072,112 @@
        note:'동안고 고1 수업 자료 · 12/6 제작한 1-2 기말 예상 A·B·C회 점검'}
     ];
   }
+  /* 2026-12-16 새로 잡힌 할 일 2가지 — 고유 ID(t1216_n)로 한 번만 들어가고 기존 기록은 건드리지 않는다 */
+  function tasks1216(){
+    return [
+      {id:'t1216_1',title:'산본동 전입신고 (기존 거주지 보증금 수령 후)',cat:'행정',due:'2026-12-18',done:false,
+       note:'12/18(금) 기존 거주지 보증금 받은 뒤 진행 · 정부24 전입신고와 확정일자, 그 뒤 금융·통신·택배 주소 변경까지 한 번에'},
+      {id:'t1216_2',title:'네이버 개인 계정 블로그 개설 및 1번 글 발행',cat:'개원',due:'2026-12-16',done:false,
+       note:'모집 문구 없이 브랜딩 기록으로만 · 1,700~2,100자 · 원본 사진 5~7장'}
+    ];
+  }
+  /* 2026-12-16 교재 현황 최신 값 — 지정한 권의 상태·메모만 맞춘다 */
+  function bookUpdates1216(){
+    return {
+      bk_cm1_s:{status:'완간',note:'166쪽 · 444문항 · 기본 개념서'},
+      bk_cm1_d:{status:'완간',note:'122쪽 · 726문항 · 해설 74쪽'},
+      bk_cm1_c:{status:'제작중',note:'수업판형 전면 재제작중 (12/16 착수)'},
+      bk_cm2_s:{status:'완간',note:'152쪽 · 384문항 · 기본 개념서'},
+      bk_cm2_d:{status:'완간',note:'121쪽 · 해설 59쪽'},
+      bk_da_s:{status:'완간',note:'145쪽 · 377문항 · 기본 개념서'},
+      bk_da_d:{status:'완간',note:'121쪽 · 해설 75쪽'},
+      bk_mi1_s:{status:'완간',note:'133쪽 · 371문항 · 기본 개념서'},
+      bk_ps_s:{status:'완간',note:'152쪽 · 384문항 · 기본 개념서'},
+      bk_mi2_s:{status:'완간',note:'172쪽 · 422문항 · 내신 변별력 반영'},
+      bk_ge_s:{status:'완간',note:'151쪽 · 380문항 · 기본 개념서'}
+    };
+  }
+  /* 파란철거 재연락·간판 시안 요청은 끝난 일 — 완료로 돌리고 지금 상황을 메모 끝에 덧붙인다 (한 번만) */
+  function closeLegacy1216(tasks){
+    var changed=false;
+    var close1216={
+      t1201_3:' · 12/14 철거 착수로 종료',
+      t1201_5:' · 12/15 간판은 인테리어 업체에서 다시 진행하기로 함',
+      t1208_2:' · 12/15 간판은 인테리어 업체에서 다시 진행하기로 함'
+    };
+    if(!Array.isArray(tasks)) return changed;
+    for(var t=0;t<tasks.length;t++){
+      var tk=tasks[t]; if(!tk) continue;
+      var add=close1216[String(tk.id)]; if(!add) continue;
+      if(!tk.done){ tk.done=true; changed=true; }
+      var nt=String(tk.note||'');
+      if(nt.indexOf(add)<0){ tk.note=(nt?nt+add:add.replace(/^ · /,'')); changed=true; }
+    }
+    return changed;
+  }
+  /* 새로 시작하는 화면의 할 일 — 지난 3건은 닫고 12/16에 잡힌 2건을 포함한다 */
+  function tasksDefault(){
+    var tl=tasks1201().concat(tasks1207(),tasks1208(),tasks1209(),tasks1216());
+    closeLegacy1216(tl);
+    return tl;
+  }
+  /* 2026-12-16 최신화 마이그레이션 — 한 번만 실행
+     · 교재: 지정한 권의 상태·메모만 최신 값으로 맞추고, 없는 「크로키」만 새로 넣는다 (다른 권·직접 추가한 기록은 그대로)
+     · 할 일: 지난 파란철거 재연락·간판 시안 요청은 완료로 돌리고, 새로 잡힌 2건을 넣는다
+     · 개원 준비: 본공사 항목에 12/14 철거 착수·시공 업체 진행 상황을 덧붙인다 (직접 고친 문구는 그대로) */
+  function migrate1216(o){
+    var changed=false;
+    /* 1) 교재 상태·메모 최신화 */
+    var up=bookUpdates1216();
+    o.books=Array.isArray(o.books)?o.books:[];
+    for(var i=0;i<o.books.length;i++){
+      var b=o.books[i]; if(!b) continue;
+      var u=up[String(b.id)]; if(!u) continue;
+      if(b.status!==u.status){ b.status=u.status; changed=true; }
+      if(b.note!==u.note){ b.note=u.note; changed=true; }
+    }
+    /* 2) 「크로키(노베)」 — 없을 때만 넣는다 (같은 과목·제목이 이미 있으면 그대로 둔다) */
+    var hasCro=false;
+    for(var c=0;c<o.books.length;c++){
+      var cb=o.books[c]; if(!cb) continue;
+      if(String(cb.id)==='bk_croquis'){ hasCro=true; break; }
+      if(canonSubject(cb.subject)==='공통수학1&2'&&String(cb.title||'').replace(/\s+/g,'')==='크로키(노베)'){ hasCro=true; break; }
+    }
+    if(!hasCro){
+      var ids={};
+      for(var d=0;d<o.books.length;d++){ if(o.books[d]&&o.books[d].id) ids[o.books[d].id]=1; }
+      o.books.unshift({id:ids['bk_croquis']?uid():'bk_croquis',subject:'공통수학1&2',title:'크로키(노베)',status:'완간',
+        note:'본책 71쪽 · 워크북 46쪽(264문항) · 기초 입문'});
+      changed=true;
+    }
+    o.books=sortBooksBySubject(o.books);
+    /* 3) 지난 할 일 정리 */
+    o.tasks=Array.isArray(o.tasks)?o.tasks:[];
+    if(closeLegacy1216(o.tasks)) changed=true;
+    /* 4) 개원 준비 본공사 항목 — 시공 업체와 진행 중인 상황을 덧붙인다 */
+    o.todos=Array.isArray(o.todos)?o.todos:[];
+    var prepTail='12/7 타업체 실측 완료';
+    for(var p=0;p<o.todos.length;p++){
+      var pd=o.todos[p]; if(!pd||String(pd.id)!=='t6') continue;
+      var dv=String(pd.detail||'');
+      if(dv.slice(-prepTail.length)===prepTail&&dv.indexOf('베이스브릭')<0){
+        pd.detail=dv+' · 12/14 철거 착수 · 시공 업체(베이스브릭)와 공정 진행중'; changed=true;
+      }
+    }
+    /* 5) 새 할 일 2건 — 고유 ID·같은 마감일+제목으로 중복을 막는다 (기존 체크 상태는 그대로) */
+    var seed=tasks1216(), seen={};
+    for(var s=0;s<o.tasks.length;s++){
+      var st=o.tasks[s]; if(!st) continue;
+      if(st.id) seen[st.id]=1;
+      if(st.due&&st.title) seen['#'+st.due+'#'+st.title]=1;
+    }
+    for(var n=0;n<seed.length;n++){
+      var sd=seed[n];
+      if(seen[sd.id]||seen['#'+sd.due+'#'+sd.title]) continue;
+      o.tasks.push(sd); changed=true;
+    }
+    return changed;
+  }
   /* ---- 고교 「컬러링」은 Vol.1 · Vol.2 2권 (2026-12-01) ---- */
   /* 과목 표시 순서: 공통수학1 → 공통수학2 → 대수 → 미적분1 → 확률과 통계 → 미적분2 → 기하 */
   var COLOR_SUBJECTS=['공통수학1','공통수학2','대수','미적분Ⅰ','확률과 통계','미적분Ⅱ','기하'];
@@ -1084,10 +1190,12 @@
     var k=String(s==null?'':s).replace(/\s+/g,' ').trim();
     return SUBJECT_ALIAS[k]||SUBJECT_ALIAS[k.toLowerCase()]||k;
   }
-  /* 지정된 고교 과목 순서를 먼저, 목록에 없는 과목은 기존 순서대로 뒤에 */
+  /* 교재 탭 과목 순서 — 「크로키(노베)」(공통수학1&2)를 맨 앞에 두고 고교 7과목이 이어진다
+     (목록에 없는 과목은 기존 순서대로 맨 뒤에) */
+  var SUBJECT_ORDER=['공통수학1&2'].concat(COLOR_SUBJECTS);
   function subjectRank(s){
-    var i=COLOR_SUBJECTS.indexOf(canonSubject(s));
-    return i<0?COLOR_SUBJECTS.length:i;
+    var i=SUBJECT_ORDER.indexOf(canonSubject(s));
+    return i<0?SUBJECT_ORDER.length:i;
   }
   function sortSubjects(list){
     return list.map(function(s,i){return {s:s,i:i}}).sort(function(a,b){
@@ -1210,31 +1318,32 @@
   }
   function defaultBooks(){
     return [
-      {id:'bk_cm1_s',subject:'공통수학1',title:'스케치',status:'완간',note:'93쪽 · 기본 개념서'},
-      {id:'bk_cm1_d',subject:'공통수학1',title:'드로잉',status:'완간',note:'53쪽 · 유형 부교재'},
-      {id:'bk_cm1_c',subject:'공통수학1',title:'컬러링 Vol.1',status:'완간',note:'130쪽 · 실전 심화'},
+      {id:'bk_croquis',subject:'공통수학1&2',title:'크로키(노베)',status:'완간',note:'본책 71쪽 · 워크북 46쪽(264문항) · 기초 입문'},
+      {id:'bk_cm1_s',subject:'공통수학1',title:'스케치',status:'완간',note:'166쪽 · 444문항 · 기본 개념서'},
+      {id:'bk_cm1_d',subject:'공통수학1',title:'드로잉',status:'완간',note:'122쪽 · 726문항 · 해설 74쪽'},
+      {id:'bk_cm1_c',subject:'공통수학1',title:'컬러링 Vol.1',status:'제작중',note:'수업판형 전면 재제작중 (12/16 착수)'},
       {id:'bk_cm1_c2',subject:'공통수학1',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
-      {id:'bk_cm2_s',subject:'공통수학2',title:'스케치',status:'완간',note:'124쪽 · 기본 개념서'},
-      {id:'bk_cm2_d',subject:'공통수학2',title:'드로잉',status:'완간',note:'67쪽 · 유형 부교재'},
+      {id:'bk_cm2_s',subject:'공통수학2',title:'스케치',status:'완간',note:'152쪽 · 384문항 · 기본 개념서'},
+      {id:'bk_cm2_d',subject:'공통수학2',title:'드로잉',status:'완간',note:'121쪽 · 해설 59쪽'},
       {id:'bk_cm2_c',subject:'공통수학2',title:'컬러링 Vol.1',status:'완간',note:'136쪽 · 실전 심화'},
       {id:'bk_cm2_c2',subject:'공통수학2',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
-      {id:'bk_da_s',subject:'대수',title:'스케치',status:'완간',note:'145쪽 · 기본 개념서'},
-      {id:'bk_da_d',subject:'대수',title:'드로잉',status:'완간',note:'61쪽 · 유형 부교재'},
+      {id:'bk_da_s',subject:'대수',title:'스케치',status:'완간',note:'145쪽 · 377문항 · 기본 개념서'},
+      {id:'bk_da_d',subject:'대수',title:'드로잉',status:'완간',note:'121쪽 · 해설 75쪽'},
       {id:'bk_da_c',subject:'대수',title:'컬러링 Vol.1',status:'완간',note:'136쪽 · 실전 심화'},
       {id:'bk_da_c2',subject:'대수',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
-      {id:'bk_mi1_s',subject:'미적분Ⅰ',title:'스케치',status:'완간',note:'116쪽 · 해설 44쪽'},
+      {id:'bk_mi1_s',subject:'미적분Ⅰ',title:'스케치',status:'완간',note:'133쪽 · 371문항 · 기본 개념서'},
       {id:'bk_mi1_d',subject:'미적분Ⅰ',title:'드로잉',status:'완간',note:'141쪽 · 해설 114쪽 · 64 THEME 768문항'},
       {id:'bk_mi1_c',subject:'미적분Ⅰ',title:'컬러링 Vol.1',status:'기획',note:'고쟁이 Step 2 후반~일품급 예정'},
       {id:'bk_mi1_c2',subject:'미적분Ⅰ',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
-      {id:'bk_ps_s',subject:'확률과 통계',title:'스케치',status:'제작중',note:'집필 중 · Part A·B 동시 제작 (12/15 착수)'},
+      {id:'bk_ps_s',subject:'확률과 통계',title:'스케치',status:'완간',note:'152쪽 · 384문항 · 기본 개념서'},
       {id:'bk_ps_d',subject:'확률과 통계',title:'드로잉',status:'완간',note:'120쪽 · 720문항 · 해설 75쪽'},
       {id:'bk_ps_c1',subject:'확률과 통계',title:'컬러링 Vol.1',status:'기획',note:'1권 예정 · 미착수'},
       {id:'bk_ps_c2',subject:'확률과 통계',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
-      {id:'bk_mi2_s',subject:'미적분Ⅱ',title:'스케치',status:'기획',note:'예정 · 미착수'},
+      {id:'bk_mi2_s',subject:'미적분Ⅱ',title:'스케치',status:'완간',note:'172쪽 · 422문항 · 내신 변별력 반영'},
       {id:'bk_mi2_d',subject:'미적분Ⅱ',title:'드로잉',status:'완간',note:'120쪽 · 720문항 · 해설 81쪽'},
       {id:'bk_mi2_c1',subject:'미적분Ⅱ',title:'컬러링 Vol.1',status:'기획',note:'1권 예정 · 미착수'},
       {id:'bk_mi2_c2',subject:'미적분Ⅱ',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
-      {id:'bk_ge_s',subject:'기하',title:'스케치',status:'기획',note:'예정 · 미착수'},
+      {id:'bk_ge_s',subject:'기하',title:'스케치',status:'완간',note:'151쪽 · 380문항 · 기본 개념서'},
       {id:'bk_ge_d',subject:'기하',title:'드로잉',status:'완간',note:'120쪽 · 720문항 · 해설 77쪽'},
       {id:'bk_ge_c1',subject:'기하',title:'컬러링 Vol.1',status:'기획',note:'1권 예정 · 미착수'},
       {id:'bk_ge_c2',subject:'기하',title:'컬러링 Vol.2',status:'기획',note:'2권 예정 · 미착수'},
@@ -1300,18 +1409,18 @@
         {id:'t5',title:'교습소 031 대표번호 개통',detail:'추천: 031-0314 / 031-1414 계열 · 개통 후 게시표·플레이스에 반영',done:false,due:'2026-12-08'},
         {id:'t6a',title:'인테리어 문의 완료: 철거(파란철거) · 전기(안양전기수리다원) · 간판(간판팩토리)',detail:'철거 파란철거 · 전기 안양전기수리다원 · 간판 간판팩토리(오로지광고디자인) 문의 완료 (일정·시안 조율 대기) · 12/8 오전 디자인 시안 재요청',done:true,due:'2026-11-28'},
         {id:'t6b',title:'인테리어 문의 예정: 텍스 천장 · 인테리어 코지',detail:'텍스 천장 신규시공 · 코지(도장·못빼기/템바보드/싱크대·하부장/데코타일) 문의 필요',done:false,due:'2026-11-30'},
-        {id:'t6',title:'간소화 인테리어 본공사 진행',detail:'철거 → 전기 → 텍스 천장 → LED매립등 → 도장·데코타일·싱크대·템바보드 → 칠판·간판/시트지 · 12/7 타업체 실측 완료',done:false,due:'2026-12-20'},
+        {id:'t6',title:'간소화 인테리어 본공사 진행',detail:'철거 → 전기 → 텍스 천장 → LED매립등 → 도장·데코타일·싱크대·템바보드 → 칠판·간판/시트지 · 12/7 타업체 실측 완료 · 12/14 철거 착수 · 시공 업체(베이스브릭)와 공정 진행중',done:false,due:'2026-12-20'},
         {id:'t7',title:'세움터 508호 건축물현황도(도면) 발급 확인',detail:'시설 변경신고서에 첨부할 건축물대장 현황도 발급',done:false,due:'2026-12-05'},
         {id:'t8',title:"교육청 명칭('윤곽수학')·시설·교습비 변경신고 및 게시표 부착",detail:'변경신고 후 게시표를 학부모가 보는 곳에 부착',done:false,due:'2026-12-22'},
         {id:'t9',title:'홈택스 사업자등록 상호 정정',detail:"방문과외 사업자 상호를 '윤곽수학'으로 정정",done:false,due:'2026-12-10'},
         {id:'t10',title:"네이버 플레이스 '윤곽수학' 등록 및 블로그 첫 글 발행",detail:'플레이스 등록 후 블로그 첫 글 연결 · 학원법 사전홍보 문구 주의',done:false,due:'2026-12-15'},
         {id:'t11',title:'미니가전·책걸상·화이트보드 구매 및 세팅',detail:'공사 마감일 맞춰 배송 지정 · 책걸상 4세트 · 미니 냉장고/전자레인지',done:false,due:'2026-12-28'}
       ],
-      tasks:tasks1201().concat(tasks1207(),tasks1208(),tasks1209()), consults:[], tuition:[], expenses:[],
+      tasks:tasksDefault(), consults:[], tuition:[], expenses:[],
       books:defaultBooks(), promos:defaultPromos(),
       ui:{tab:'work',day:null,grade:'all',student:null,todoFilter:'all',taskFilter:'all',stuSec:'tt',stage:'all',bookFilter:'all',openSec:'prep',month:null,schedSec:'weekday'},
       schedule:defaultSchedule(), progress:[], sibajeom:{done:14,total:43},
-      migC:'color-vol2-1', mig1215:'books-1215-1'
+      migC:'color-vol2-1', mig1215:'books-1215-1', mig1216:'update-1216-1'
     };
   }
 
@@ -1532,6 +1641,15 @@
         if(o.mig1215!=='books-1215-1'){
           if(ensureSubjectBooks(o.books)) o.books=sortBooksBySubject(o.books);
           o.mig1215='books-1215-1'; dirty=true;
+        }
+      }catch(e){}
+
+      /* 12/16 교재 현황 최신화·개원 할 일 정리 — 한 번만 병합한다
+         (지정한 교재 외 기록·직접 만든 할 일·체크 상태는 그대로 보존) */
+      try{
+        if(o.mig1216!=='update-1216-1'){
+          migrate1216(o);
+          o.mig1216='update-1216-1'; dirty=true;
         }
       }catch(e){}
 
@@ -4142,11 +4260,12 @@
           promos:Array.isArray(o.promos)&&o.promos.length?o.promos:defaultPromos(),
           ui:Object.assign({tab:'work',day:null,grade:'all',student:null,todoFilter:'all',taskFilter:'all',stuSec:'tt',stage:'all',bookFilter:'all',openSec:'prep',month:null,schedSec:'weekday'},o.ui||{}),
           schedule:o.schedule, progress:Array.isArray(o.progress)?o.progress:[],
-          sibajeom:o.sibajeom, mig1211:o.mig1211, mig1215:o.mig1215,
+          sibajeom:o.sibajeom, mig1211:o.mig1211, mig1215:o.mig1215, mig1216:o.mig1216,
           mig:o.mig,mig2:'v2-tabs-1',migC:o.migC
         };
         if(state.migC!=='color-vol2-1'){ migrateColorVolumes(state); state.migC='color-vol2-1'; }
         if(state.mig1215!=='books-1215-1'){ if(ensureSubjectBooks(state.books)) state.books=sortBooksBySubject(state.books); state.mig1215='books-1215-1'; }
+        if(state.mig1216!=='update-1216-1'){ migrate1216(state); state.mig1216='update-1216-1'; }
         (state.students||[]).forEach(function(sp){ if(sp.cur) normalizeCur(sp.cur); });
         save(); renderAll(); goTab(state.ui.tab||'work'); toast('백업을 불러왔어요');
       }catch(err){ toast('불러올 수 없는 파일이에요 (JSON 백업 파일인지 확인해 주세요)'); }
